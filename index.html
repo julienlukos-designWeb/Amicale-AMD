@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1d1d21">
+<meta name="theme-color" content="#0E1320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -114,6 +116,58 @@ button.k3{cursor:pointer;transition:transform .08s,box-shadow .08s}button.k3:act
 .opt input{width:22px;height:22px;accent-color:#22c55e;flex:none}.opt em{margin-left:auto;font-size:12px;color:var(--mu);font-style:normal;text-align:right}.opt.off{opacity:.45}
 .stat{flex-direction:column;gap:3px;min-height:86px;padding:10px 6px;font-weight:600;text-align:center}.stat span{font-size:11px;opacity:.92}.stat b{font-size:19px}
 .ph{width:84px;height:104px;border-radius:14px;object-fit:cover;background:#2a2f3d;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mu)}
+/* ===================== NOUVEAU DESIGN A.M.D =====================
+   Fond gris-bleu sombre, une seule couleur principale (l'or du logo),
+   vert / orange / rouge réservés aux statuts, cartes plates. */
+:root{--bg:#0E1320;--sf:#161D2E;--bd:#222B3F;--tx:#F3F5FA;--mu:#A3ADC2;--ac:#F5B82E;--ln:#222B3F}
+body{background:var(--bg)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hd{background:rgba(14,19,32,.94);border-bottom:1px solid var(--bd)}
+.s{font-size:13px;color:var(--mu)}
+.lab{font-size:13px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.8px}
+.c,.c[style]{background:var(--sf)!important;border:1px solid var(--bd)!important;box-shadow:none!important;border-radius:18px;color:var(--tx)}
+.k3,.k3[style]{background:var(--sf)!important;box-shadow:none!important;color:var(--tx)}
+.k3 .s{color:var(--mu)}
+button.c,button.k3{cursor:pointer}button.c:active,button.k3:active{transform:none}
+.b{box-shadow:none!important;text-shadow:none!important;background:var(--c)!important;border-radius:12px;min-height:48px}
+.b:active{transform:scale(.98)!important}
+.b.pri{color:#1A1406!important}
+.b{--c:#2A3448}
+.b[style*="#2563eb"],.b[style*="#15803d"],.b[style*="#facc15"]{background:var(--ac)!important;color:#1A1406!important}
+.b[style*="#4b5563"],.b[style*="#7c3aed"]{background:#2A3448!important}
+.b[style*="#dc2626"]{background:#B91C1C!important}
+.sm{min-height:44px!important}
+.tl,.tl[style]{background:var(--sf)!important;border:1px solid var(--bd)!important;box-shadow:none!important;color:var(--tx)}
+.tl:active{transform:scale(.98)}
+.tl small{color:var(--mu)}
+.tl .ti{background:var(--bd);color:var(--ac)}
+.tl .tb{background:var(--ac);color:#1A1406;box-shadow:none}
+.bn{background:#0B0F1A;border-top:1px solid var(--bd)}
+.bn button{color:var(--mu);font-size:11px}
+.bn button.on{background:none!important;box-shadow:none!important;color:var(--ac)!important}
+.bn .bdg{background:var(--ac);color:#1A1406}
+.tabs,.seg2{background:var(--sf);border:1px solid var(--bd)}
+.tabs button.on,.seg2 button.on{background:var(--ac)!important;color:#1A1406!important;box-shadow:none!important}
+.tag{font-size:12px;padding:5px 10px}
+.tag[style*="#15803d"]{background:#0F2E1C!important;color:#4ADE80!important}
+.tag[style*="#c2410c"],.tag[style*="#b45309"]{background:#3A2A0A!important;color:#FCD34D!important}
+.tag[style*="#4b5563"],.tag[style*="#7c3aed"],.tag[style*="rgba(0,0,0"]{background:#222B3F!important;color:#C9D0DE!important}
+.tag[style*="#b91c1c"]{background:#3B1212!important;color:#FCA5A5!important}
+.tag[style*="#0f766e"]{background:#0E3B37!important;color:#5EEAD4!important}
+.bar{background:var(--bd)!important;height:8px}.bar i{background:#4ADE80!important}
+.lnk{color:var(--ac)!important;text-decoration:none!important}
+.f{background:#0B0F1A;border-color:var(--bd)}
+.big,.lo,.ilogo{background:var(--ac)}
+.nf,.nf[style]{background:var(--sf)!important}
+.nf .nb{color:#C9D0DE}
+.opt{border-color:var(--bd)}
+.ist{background:var(--ac);color:#1A1406;box-shadow:none}
+/* Situation des membres : une ligne par membre, détail au toucher */
+.mrow{border-bottom:1px solid var(--bd)}.mrow:last-child{border-bottom:0}
+.mrow>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer}
+.mrow>summary::-webkit-details-marker{display:none}
+.mrow .av{width:40px;height:40px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.mrow .chv{color:var(--mu);transition:transform .15s}.mrow[open] .chv{transform:rotate(90deg)}
+.mdet{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -152,8 +206,8 @@ const peutVoir = p => isAdm() || (isTres() && TRESP.includes(p));
 const peutPublier = k => isAdm() || (isTres() && k === 'annonce');   // le trésorier publie les annonces
 const simple = p => !['admin', 'owner', 'tresorier'].includes(p.role);   // compte de membre ordinaire
 const BURGER = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-const COL = {teal:['#0f766e','#134e4a'], blue:['#2563eb','#1e3a8a'], green:['#15803d','#14532d'], red:['#b91c1c','#7f1d1d'], gray:['#4b5563','#1f2937'], vio:['#7c3aed','#4c1d95'], or:['#c2410c','#7c2d12']};
-const btn = (t, fn, c) => `<button class="b" style="--c:${COL[c][0]};--d:${COL[c][1]}" onclick="${fn}">${t}</button>`;
+const COL = {teal:['#2A3448','#2A3448'], blue:['#2A3448','#2A3448'], green:['#F5B82E','#F5B82E'], red:['#B91C1C','#B91C1C'], gray:['#2A3448','#2A3448'], vio:['#2A3448','#2A3448'], or:['#F5B82E','#F5B82E']};
+const btn = (t, fn, c) => `<button class="b${c === 'green' || c === 'or' ? ' pri' : ''}" style="--c:${COL[c][0]};--d:${COL[c][1]}" onclick="${fn}">${t}</button>`;
 const IC = { home: 'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z', user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0', wallet: 'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l2-3h12M16 14h2', users: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20a7 7 0 0114 0M17 4a3.5 3.5 0 010 7M22 20a7 7 0 00-4-6', inbox: 'M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', out: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9' };
 const ico = n => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 
@@ -325,37 +379,47 @@ const num = n => Number(n || 0).toLocaleString('fr-FR');
 const fcfa = n => num(n) + ' FCFA';
 const dfr = d => new Date(d + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const btnS = (t, fn, c) => btn(t, fn, c).replace('class="b"', 'class="b sm"');
+const btnS = (t, fn, c) => btn(t, fn, c).replace('class="b', 'class="b sm');
 async function trancheAmt() {
   const { data } = await SB.from('amicale_settings').select('value').eq('key', 'tranche_amount').maybeSingle();
   return Number(data?.value || 0);
 }
 
 async function homeV() {
-  const [{ data: sm }, { data: tr }, sp, { data: rp }] = await Promise.all([SB.rpc('budget_summary'),
+  const [{ data: sm }, { data: tr }, sp, { data: rp }, amt] = await Promise.all([SB.rpc('budget_summary'),
     SB.from('amicale_tranches').select('tranche,validated_at').eq('member_id', me.id).eq('year', YEAR), loadSpeciales(),
-    SB.from('amd_rappels').select('id,items,annee,created_at').eq('member_id', me.id).order('id', { ascending: false }).limit(5)]);
+    SB.from('amd_rappels').select('id,items,annee,created_at').eq('member_id', me.id).order('id', { ascending: false }).limit(5), trancheAmt()]);
   const { data: epg } = await SB.from('amicale_posts').select('id,title,body,photo,file_url,created_at').eq('kind', 'annonce').eq('epingle', true).order('created_at', { ascending: false }).limit(10);
   const b = sm || { opening: 0, entrees: 0, depenses: 0 };
-  const t1 = (tr || []).find(x => x.tranche === 1), t2 = (tr || []).find(x => x.tranche === 2), nT = (t1 ? 1 : 0) + (t2 ? 1 : 0);
+  const t1 = (tr || []).find(x => x.tranche === 1), t2 = (tr || []).find(x => x.tranche === 2);
   const paidSp = id => SP.pay.some(x => x.cotisation_id === id && x.member_id === me.id);
   const isPaid = (it, an) => it === 't1' ? (an !== YEAR || !!t1) : it === 't2' ? (an !== YEAR || !!t2) : (n => !SP.list.some(c => c.id === n) || paidSp(n))(Number(String(it).slice(3)));
   const rap = (rp || []).map(r => ({ ...r, reste: (r.items || []).filter(it => !isPaid(it, r.annee)) })).filter(r => r.reste.length).slice(0, 1);
   const lab = it => it === 't1' || it === 't2' ? `la tranche ${it[1]} de ${YEAR}` : (x => x ? `la cotisation « ${esc(x.titre)} » (${num(x.montant)} FCFA)` : 'une cotisation')(SP.list.find(x => 'sp:' + x.id === it));
+  const OPEN = SP.list.filter(x => x.ouverte);
+  // Tout ce que le membre doit, dans une seule liste : tranches de l'année + cotisations exceptionnelles en cours
+  const dues = [{ t: `Tranche 1 · ${YEAR}`, s: t1 ? 'Payée le ' + dfr(t1.validated_at) : fcfa(amt), ok: !!t1, m: amt },
+    { t: `Tranche 2 · ${YEAR}`, s: t2 ? 'Payée le ' + dfr(t2.validated_at) : fcfa(amt), ok: !!t2, m: amt }]
+    .concat(OPEN.map(x => ({ t: 'Cotisation ' + spType(x.titre), s: `${esc(x.titre)} · ${fcfa(x.montant)}${x.date_limite ? ' · avant le ' + dfr(x.date_limite) : ''}`, ok: paidSp(x.id), m: Number(x.montant) })))
+    .sort((a, c) => a.ok - c.ok);
+  const du = dues.filter(d => !d.ok).reduce((s, d) => s + d.m, 0);
   const hr = new Date().getHours(), hello = hr >= 18 || hr < 5 ? 'Bonsoir' : 'Bonjour', d = new Date();
-  return `<div style="padding:2px 4px"><div class="s">${d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div style="font-size:28px;font-weight:800;letter-spacing:-.5px;margin-top:2px">${hello}, ${esc(me.first_name)}</div></div>
+  const jour = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  return `<div style="padding:2px 2px"><div class="s">${jour.charAt(0).toUpperCase() + jour.slice(1)}</div><div style="font-size:26px;font-weight:800;letter-spacing:-.4px;margin-top:2px">${hello}, ${esc(me.first_name)}</div></div>
   <div id="pushhome"></div>
-  ${rap.map(r => `<div class="c k3" style="--c:#dc2626;--d:#7f1d1d"><div class="m"><span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px">${ico('pin')}RAPPEL PERSONNEL</span><span style="font-size:12px;opacity:.85">${dfr(r.created_at.slice(0, 10))}</span></div>
-    <div style="font-weight:800;font-size:16px;margin-top:8px">Il te reste à payer :</div><div style="font-size:14px;line-height:1.6;margin-top:4px">${r.reste.map(it => '• ' + lab(it)).join('<br>')}</div>
-    <div style="font-size:12px;opacity:.9;margin-top:8px">Ce rappel reste affiché jusqu'à la validation de ton paiement par le trésorier.</div></div>`).join('')}
-  ${SP.list.filter(x => x.ouverte).map(x => { const ok = paidSp(x.id), n = spNb(x.id); return `<div class="c k3" style="--c:${ok ? '#15803d' : '#ea580c'};--d:${ok ? '#14532d' : '#7c2d12'}">
-    <div class="m"><span style="font-size:11px;font-weight:800;letter-spacing:1px">COTISATION EN COURS</span><span class="tag" style="background:rgba(0,0,0,.25)">${ok ? 'Payée ✓' : 'À payer'}</span></div>
-    <div style="font-weight:800;font-size:17px;margin-top:8px">${esc(x.titre)}</div><div class="m" style="font-size:14px;margin-top:4px"><span>${num(x.montant)} FCFA par membre</span>${x.date_limite ? `<span style="opacity:.9">avant le ${dfr(x.date_limite)}</span>` : ''}</div>
-    <div style="font-size:12px;opacity:.9;margin-top:6px">${n} membre${n > 1 ? 's ont' : ' a'} déjà cotisé · Total collecté : <b>${fcfa(n * x.montant)}</b> · <button class="lnk" style="color:#fff;font-size:12px;text-decoration:underline" onclick="voirQui(${x.id})">voir qui</button></div></div>`; }).join('')}
-  <button class="c k3" style="--c:#16a34a;--d:#14532d" onclick="go('budget')"><div class="s" style="font-size:14px">Somme disponible en banque</div><div style="font-size:30px;font-weight:800;margin-top:6px">${fcfa((b.opening || 0) + b.entrees - b.depenses)}</div><div class="s" style="margin-top:4px">Toucher pour voir le détail de la caisse →</div></button>
-  <button class="c k3" style="--c:#2563eb;--d:#1e3a8a" onclick="go('profile')"><div class="m"><b style="font-size:16px">Ma cotisation ${YEAR}</b><span class="tag" style="background:rgba(0,0,0,.25)">${nT === 2 ? 'À jour ✓' : nT + ' tranche sur 2'}</span></div>
-    <div class="bar" style="margin:12px 0 10px"><i style="width:${nT * 50}%"></i></div><div class="m" style="font-size:13px"><span>Tranche 1 : ${t1 ? 'payée ✓' : 'à payer'}</span><span>Tranche 2 : ${t2 ? 'payée ✓' : 'à payer'}</span></div></button>
-  <div style="font-weight:800;font-size:17px;padding:4px 4px 0">Annonces</div>
+  ${rap.map(r => `<div class="c"><div class="m"><span class="lab" style="color:var(--ac);display:flex;align-items:center;gap:6px">${ico('pin')}Rappel personnel</span><span class="s">${dfr(r.created_at.slice(0, 10))}</span></div>
+    <div style="font-weight:700;font-size:16px;margin-top:8px">Il te reste à payer :</div><div style="font-size:14px;line-height:1.6;margin-top:4px">${r.reste.map(it => '• ' + lab(it)).join('<br>')}</div>
+    <div class="s" style="margin-top:8px">Ce rappel reste affiché jusqu'à la validation de ton paiement.</div></div>`).join('')}
+  <section class="c"><div class="m" style="align-items:baseline"><span class="lab">Ce que je dois</span><b style="font-size:22px;color:${du ? 'var(--ac)' : '#4ADE80'}">${du ? fcfa(du) : 'À jour ✓'}</b></div>
+    <div style="margin-top:6px">${dues.map(x => `<div class="row"><div style="min-width:0"><div style="font-weight:600;font-size:15px">${x.t}</div><div class="s" style="margin-top:2px">${x.s}</div></div><span class="tag" style="background:${x.ok ? '#15803d' : '#c2410c'}">${x.ok ? 'Payée' : 'À payer'}</span></div>`).join('')}</div>
+    <div style="margin-top:10px">${btn('Voir mes paiements', "go('profile')", 'or')}</div></section>
+  ${OPEN.map(x => { const n = spNb(x.id); return `<section class="c"><div class="m"><span class="lab">Cotisation en cours</span>${x.date_limite ? `<span class="s">avant le ${dfr(x.date_limite)}</span>` : ''}</div>
+    <div style="font-weight:700;font-size:18px;margin-top:8px">${esc(x.titre)}</div><div class="s" style="font-size:14px;margin-top:2px">${num(x.montant)} FCFA par membre</div>
+    <div class="m" style="font-size:14px;margin-top:12px"><span><b>${n}</b> membre${n > 1 ? 's ont' : ' a'} cotisé</span><span><b>${fcfa(n * x.montant)}</b> collectés</span></div>
+    <button class="lnk" style="margin-top:12px;font-size:14px" onclick="voirQui(${x.id})">Voir qui a cotisé →</button></section>`; }).join('')}
+  <button class="c" onclick="go('budget')" style="text-align:left;font:inherit;width:100%"><span class="lab">Caisse de l’amicale</span><div style="font-size:30px;font-weight:800;letter-spacing:-.5px;margin-top:6px">${fcfa((b.opening || 0) + b.entrees - b.depenses)}</div>
+    <div class="m" style="font-size:14px;margin-top:6px"><span class="s" style="font-size:14px">Somme disponible en banque</span><span style="color:var(--ac);font-weight:700">Détail →</span></div></button>
+  <div style="font-weight:700;font-size:17px;padding:4px 2px 0">Nouvelles</div>
   ${(epg || []).map(epingleCarte).join('')}
   <div id="notifbox"></div>`;
 }
@@ -440,22 +504,30 @@ async function delMov(id) {
   fill();
 }
 
-let SIT = {};
+let SIT = {}, SITF = 'tous';
 async function situationV() {
   const [amt, { data, error }, { data: an }] = await Promise.all([trancheAmt(), SB.rpc('members_overview', { y: YEAR }), SB.rpc('amd_annuaire'), loadSpeciales()]);
   if (error) return `<div class="err">${esc(error.message)}</div>`;
   SIT = {}; (data || []).forEach(p => SIT[p.member_id] = p.first_name + ' ' + p.last_name);
   const TEL = {}; (an || []).forEach(x => TEL[x.id] = x.phone); const OPEN = SP.list.filter(x => x.ouverte);
+  const spOk = (x, p) => SP.pay.some(y => y.cotisation_id === x.id && y.member_id === p.member_id);
   const chip = (ok, t) => `<span class="tag" style="background:${ok ? '#15803d' : '#4b5563'}">${t}</span>`;
-  const rows = (data || []).map(p => `<div class="c" data-n="${esc(norm(p.first_name + ' ' + p.last_name + ' ' + (TEL[p.member_id] || '')))}"><div class="m"><b>${esc(p.first_name)} ${esc(p.last_name)}</b><span class="s">${(p.t1 ? 1 : 0) + (p.t2 ? 1 : 0)}/2 tranches</span></div>
-    ${TEL[p.member_id] ? `<a href="tel:${esc(String(TEL[p.member_id]).replace(/\s/g, ''))}" style="display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;color:#facc15;text-decoration:none">${ico('phone')}${esc(TEL[p.member_id])}</a>` : ''}
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${chip(p.t1, 'T1 ' + (p.t1 ? 'payée' : 'non payée'))}${chip(p.t2, 'T2 ' + (p.t2 ? 'payée' : 'non payée'))}${chip(p.fiancailles > 0, 'Fiançailles ' + p.fiancailles + '/1')}${chip(!!p.groupe, p.groupe ? EVL[p.groupe] + ' 1/1' : 'Mar./Circ./Comm. 0/1')}${chip(p.baptemes > 0, 'Baptêmes ' + p.baptemes + '/4')}${chip(p.deces > 0, 'Décès ' + p.deces)}${OPEN.map(x => chip(SP.pay.some(y => y.cotisation_id === x.id && y.member_id === p.member_id), esc(x.titre))).join('')}</div>
-    ${isGest() ? `${!p.t1 || !p.t2 ? `<div class="g2">${!p.t1 ? btnS('Valider Tranche 1', `pay('${p.member_id}',1)`, 'green') : ''}${!p.t2 ? btnS('Valider Tranche 2', `pay('${p.member_id}',2)`, 'green') : ''}</div>` : ''}<div class="g2" style="margin-top:10px">${btnS('Gérer la situation', `openEvent('${p.member_id}')`, 'or')}${!p.t1 || !p.t2 || OPEN.some(x => !SP.pay.some(y => y.cotisation_id === x.id && y.member_id === p.member_id)) ? btnS('🔔 Rappeler', `rappeler('${p.member_id}')`, 'red') : ''}</div>` : ''}</div>`).join('');
+  const L = (data || []).map(p => { const manq = (p.t1 ? 0 : 1) + (p.t2 ? 0 : 1) + OPEN.filter(x => !spOk(x, p)).length;
+    const st = !manq ? 'À jour' : manq === 1 && !p.t2 && p.t1 ? 'T2 manquante' : manq === 1 && !p.t1 && p.t2 ? 'T1 manquante' : manq + ' à payer';
+    return { ...p, manq, st }; });
+  const aj = L.filter(p => !p.manq).length;
+  const V = L.filter(p => SITF === 'tous' || (SITF === 'ok' ? !p.manq : p.manq));
+  const rows = V.map(p => { const tel = TEL[p.member_id], ini = ((p.first_name || '')[0] || '') + ((p.last_name || '')[0] || '');
+    return `<details class="mrow" data-n="${esc(norm(p.first_name + ' ' + p.last_name + ' ' + (tel || '')))}"><summary><span class="av">${esc(ini.toUpperCase())}</span><span style="flex:1;min-width:0"><b style="display:block;font-weight:600;font-size:15px">${esc(p.first_name)} ${esc(p.last_name)}</b>${tel ? `<span class="s" style="display:block">${esc(tel)}</span>` : ''}</span><span class="tag" style="background:${p.manq ? '#c2410c' : '#15803d'}">${p.st}</span><span class="chv">${CHEV('M9 5l7 7-7 7')}</span></summary>
+    <div class="mdet"><div style="display:flex;gap:8px;flex-wrap:wrap">${chip(p.t1, 'T1 ' + (p.t1 ? 'payée' : 'non payée'))}${chip(p.t2, 'T2 ' + (p.t2 ? 'payée' : 'non payée'))}${OPEN.map(x => chip(spOk(x, p), esc(x.titre))).join('')}${chip(p.fiancailles > 0, 'Fiançailles ' + p.fiancailles + '/1')}${chip(!!p.groupe, p.groupe ? EVL[p.groupe] + ' 1/1' : 'Mar./Circ./Comm. 0/1')}${chip(p.baptemes > 0, 'Baptêmes ' + p.baptemes + '/4')}${chip(p.deces > 0, 'Décès ' + p.deces)}</div>
+    ${tel ? `<a href="tel:${esc(String(tel).replace(/\s/g, ''))}" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--ac);text-decoration:none">${ico('phone')}Appeler ${esc(p.first_name)}</a>` : ''}
+    ${isGest() ? `${!p.t1 || !p.t2 ? `<div class="g2">${!p.t1 ? btnS('Valider Tranche 1', `pay('${p.member_id}',1)`, 'green') : ''}${!p.t2 ? btnS('Valider Tranche 2', `pay('${p.member_id}',2)`, 'green') : ''}</div>` : ''}<div class="g2" style="margin-top:10px">${btnS('Gérer la situation', `openEvent('${p.member_id}')`, 'gray')}${p.manq ? btnS('Rappeler', `rappeler('${p.member_id}')`, 'gray') : ''}</div>` : ''}</div></details>`; }).join('');
   const cfg = isGest() ? `<form class="c" onsubmit="saveAmt(event)"><label class="s">Montant d'une tranche (FCFA)<input class="f" name="amt" type="number" min="0" step="1" inputmode="numeric" value="${amt}" required></label>
     <button class="b sm" style="width:100%;margin-top:12px">Enregistrer le montant</button></form>` : '';
-  const aj = (data || []).filter(p => p.t1 && p.t2).length;
-  return `<div class="q"><div class="c k3" style="--c:#16a34a;--d:#14532d"><div class="s">À jour (T1 + T2)</div><b style="font-size:20px">${aj} / ${(data || []).length}</b></div><div class="c k3" style="--c:#ea580c;--d:#7c2d12"><div class="s">Cotisations en cours</div><b style="font-size:20px">${OPEN.length}</b></div></div>
-  <div class="s">Situation ${YEAR} · tranche : ${fcfa(amt)}.${isGest() ? ' Valider une tranche ne modifie pas la caisse.' : ''}</div>${page === 'cotis' ? cfg : ''}${searchBox().replace('Rechercher un membre"', 'Rechercher un nom ou un numéro"')}${rows || '<div class="c s">Aucun membre actif.</div>'}`;
+  const seg = (k, t) => `<button class="${SITF === k ? 'on' : ''}" onclick="SITF='${k}';fill()">${t}</button>`;
+  return `<div class="seg2" style="grid-template-columns:repeat(3,1fr)">${seg('tous', 'Tous · ' + L.length)}${seg('ok', 'À jour · ' + aj)}${seg('rel', 'À relancer · ' + (L.length - aj))}</div>
+  <div class="s">Situation ${YEAR} · tranche : ${fcfa(amt)}${OPEN.length ? ' · ' + OPEN.length + ' cotisation' + (OPEN.length > 1 ? 's' : '') + ' en cours' : ''}. Touche un membre pour voir le détail.${isGest() ? ' Valider une tranche ne modifie pas la caisse.' : ''}</div>${page === 'cotis' ? cfg : ''}${searchBox().replace('Rechercher un membre"', 'Rechercher un nom ou un numéro"')}
+  <div class="c" style="padding-top:4px;padding-bottom:4px">${rows || '<div class="s" style="padding:12px 0">Aucun membre dans cette liste.</div>'}</div>`;
 }
 
 async function pay(id, t) {
@@ -721,7 +793,8 @@ async function spWhoV() {
     ${manque ? `<div style="font-size:13px;margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22)">${x.ouverte ? 'Il manque encore' : 'N’ont pas cotisé :'} <b>${manque} membre${manque > 1 ? 's' : ''}</b>, soit <b>${fcfa(manque * x.montant)}</b>${x.ouverte ? ' attendus' : ''}.</div>` : `<div style="font-size:13px;margin-top:10px">✅ Tous les membres actifs ont cotisé.</div>`}
     <div style="font-size:12px;opacity:.85;margin-top:8px">Suivie à part : n’entre pas dans la somme disponible en banque.</div></div>
   ${k > 8 ? searchBox() : ''}
-  <div class="c" style="padding-top:6px;padding-bottom:6px">${rows || '<div class="s" style="padding:10px 0">Personne n’a encore cotisé.</div>'}</div>`;
+  <div class="c" style="padding-top:6px;padding-bottom:6px">${rows || '<div class="s" style="padding:10px 0">Personne n’a encore cotisé.</div>'}</div>
+  ${isGest() && manque ? `<details class="c"><summary style="cursor:pointer;font-weight:700">N’ont pas cotisé (${manque}) · visible par le trésorier et les admins</summary><div style="margin-top:6px">${L.filter(p => !ids.has(p.member_id)).sort((a, b) => (a.first_name + a.last_name).localeCompare(b.first_name + b.last_name, 'fr')).map(p => `<div class="row" data-n="${esc(norm(p.first_name + ' ' + p.last_name))}"><span>${esc(p.first_name)} ${esc(p.last_name)}</span><span class="tag" style="background:#c2410c">Non payé</span></div>`).join('')}</div></details>` : ''}`;
 }
 const tile = (go_, icon, c, d, title, sub, badgeId) => `<button class="tl" style="--c:${c};--d:${d}" onclick="go('${go_}')">${badgeId ? `<span class="tb" id="${badgeId}" style="display:none"></span>` : ''}<span class="ti">${ico(icon)}</span><span><b>${title}</b><br><small>${sub}</small></span></button>`;
 function guideV() {
@@ -764,16 +837,22 @@ async function specialsV() {
   if (!SP.ok) return `<div class="err">Fonction indisponible : le script des cotisations exceptionnelles n’a pas encore été installé dans Supabase.</div>`;
   const { data: ov } = await SB.rpc('members_overview', { y: YEAR }); const L = ov || [];
   L.forEach(p => SIT[p.member_id] = p.first_name + ' ' + p.last_name);
+  const closed = SP.list.filter(x => !x.ouverte).map(x => x.id);
+  const { data: pc } = closed.length ? await toutLire(() => SB.from('amd_cotis_paiements').select(PAYCOLS).in('cotisation_id', closed).order('cotisation_id').order('member_id')) : { data: [] };
+  const PAYALL = SP.pay.concat(pc || []);
   const form = `<form class="c" onsubmit="spNew(event)"><div style="font-weight:700;font-size:16px">Nouvelle cotisation exceptionnelle</div><div class="s" style="margin-top:6px;line-height:1.5">Pour un mariage, un décès ou tout autre événement. Elle s’affiche sur l’accueil de tous les membres jusqu’à sa clôture. Elle est suivie à part : elle ne modifie pas la somme disponible en banque.</div>
     <input class="f" name="titre" required maxlength="120" placeholder="Motif (ex. : Mariage de …)"><div class="g2" style="margin-top:0"><input class="f" name="montant" type="number" min="1" step="1" inputmode="numeric" required placeholder="Montant par membre"><input class="f" name="limite" type="date" aria-label="Date limite"></div>
     <label class="chk"><input type="checkbox" name="notif" checked>📣 Prévenir tous les membres par notification</label>
     <button class="b" style="width:100%;margin-top:12px;--c:#facc15;--d:#a16207;color:#1c1917;text-shadow:none">Lancer la cotisation</button></form>`;
-  const blocs = SP.list.map(x => { const pay = SP.pay.filter(y => y.cotisation_id === x.id), ids = new Set(pay.map(y => y.member_id)), k = spNb(x.id), n = L.length || 1;
+  const blocs = SP.list.map(x => { const pay = PAYALL.filter(y => y.cotisation_id === x.id), ids = new Set(pay.map(y => y.member_id)), k = spNb(x.id), n = L.length || 1;
     const rows = x.ouverte ? L.map(p => { const ok = ids.has(p.member_id); return `<div class="row" data-n="${esc(norm(p.first_name + ' ' + p.last_name))}"><span>${esc(p.first_name)} ${esc(p.last_name)}</span><span style="display:flex;gap:6px">${ok ? `<span class="tag" style="background:#15803d">Payé ✓</span><button class="b sm" style="--c:#4b5563;--d:#1f2937;margin:0" onclick="spUnpay(${x.id},'${p.member_id}')" aria-label="Annuler">↺</button>` : `${btnS('Valider', `spPay(${x.id},'${p.member_id}')`, 'green')}<button class="b sm" style="--c:#dc2626;--d:#7f1d1d;margin:0" onclick="rappeler('${p.member_id}')" aria-label="Rappeler">${ico('bell')}</button>`}</span></div>`; }).join('') : '';
+    const sans = x.ouverte ? [] : L.filter(p => !ids.has(p.member_id));
+    const nonPay = x.ouverte ? '' : `<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;padding:6px 0">${sans.length ? `Membres n’ayant pas cotisé (${sans.length}) · ${fcfa(sans.length * x.montant)} manquants` : '✅ Tous les membres actifs ont cotisé'}</summary>
+      ${sans.map(p => `<div class="row"><span>${esc(p.first_name)} ${esc(p.last_name)}</span>${btnS('Valider (en retard)', `spPay(${x.id},'${p.member_id}')`, 'green')}</div>`).join('')}</details>`;
     return `<div class="c"><div class="m"><b style="font-size:16px">${esc(x.titre)}</b><span class="tag" style="background:${x.ouverte ? '#c2410c' : '#4b5563'}">${x.ouverte ? 'En cours' : 'Clôturée'}</span></div>
       <div class="s" style="margin-top:4px">${num(x.montant)} FCFA par membre${x.date_limite ? ' · avant le ' + dfr(x.date_limite) : ''}</div><div class="s" style="color:#fde68a">Collecté : ${fcfa(k * x.montant)} · suivi à part, n’entre pas dans la caisse</div>
       <div class="bar" style="background:rgba(255,255,255,.08);margin-top:10px"><i style="width:${Math.round(k * 100 / n)}%;background:#22c55e"></i></div><div class="s" style="margin-top:4px">${k} / ${L.length} membres ont cotisé</div>
-      ${rows ? `<input class="f" type="search" placeholder="Rechercher un membre" oninput="const q=norm(this.value).trim();this.parentNode.querySelectorAll('[data-n]').forEach(e=>e.style.display=!q||e.dataset.n.includes(q)?'':'none')"><div style="max-height:420px;overflow:auto;margin-top:6px">${rows}</div>` : ''}
+      ${rows ? `<input class="f" type="search" placeholder="Rechercher un membre" oninput="const q=norm(this.value).trim();this.parentNode.querySelectorAll('[data-n]').forEach(e=>e.style.display=!q||e.dataset.n.includes(q)?'':'none')"><div style="max-height:420px;overflow:auto;margin-top:6px">${rows}</div>` : ''}${nonPay}
       <div style="margin-top:12px">${x.ouverte ? btnS('Clôturer cette cotisation', `spClose(${x.id},false)`, 'gray') : `<div class="g2" style="margin-top:0">${btnS('Rouvrir', `spClose(${x.id},true)`, 'gray')}${btnS('Supprimer', `spDel(${x.id})`, 'red')}</div><div class="s" style="margin-top:6px">Une fois l’événement terminé, supprime-la : elle disparaîtra de l’application.</div>`}</div></div>`; }).join('');
   const alerte = SP.stats ? '' : `<div class="err">Les totaux des cotisations clôturées peuvent être faux : exécute le fichier 10-cotis-stats.sql dans Supabase.</div>`;
   return alerte + form + blocs;
