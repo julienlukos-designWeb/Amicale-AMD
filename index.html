@@ -339,7 +339,7 @@ async function homeV() {
   const b = sm || { opening: 0, entrees: 0, depenses: 0 };
   const t1 = (tr || []).find(x => x.tranche === 1), t2 = (tr || []).find(x => x.tranche === 2), nT = (t1 ? 1 : 0) + (t2 ? 1 : 0);
   const paidSp = id => SP.pay.some(x => x.cotisation_id === id && x.member_id === me.id);
-  const isPaid = (it, an) => it === 't1' ? (an !== YEAR || !!t1) : it === 't2' ? (an !== YEAR || !!t2) : paidSp(Number(String(it).slice(3)));
+  const isPaid = (it, an) => it === 't1' ? (an !== YEAR || !!t1) : it === 't2' ? (an !== YEAR || !!t2) : (n => !SP.list.some(c => c.id === n) || paidSp(n))(Number(String(it).slice(3)));
   const rap = (rp || []).map(r => ({ ...r, reste: (r.items || []).filter(it => !isPaid(it, r.annee)) })).filter(r => r.reste.length).slice(0, 1);
   const lab = it => it === 't1' || it === 't2' ? `la tranche ${it[1]} de ${YEAR}` : (x => x ? `la cotisation « ${esc(x.titre)} » (${num(x.montant)} FCFA)` : 'une cotisation')(SP.list.find(x => 'sp:' + x.id === it));
   const hr = new Date().getHours(), hello = hr >= 18 || hr < 5 ? 'Bonsoir' : 'Bonjour', d = new Date();
@@ -774,7 +774,7 @@ async function specialsV() {
       <div class="s" style="margin-top:4px">${num(x.montant)} FCFA par membre${x.date_limite ? ' · avant le ' + dfr(x.date_limite) : ''}</div><div class="s" style="color:#fde68a">Collecté : ${fcfa(k * x.montant)} · suivi à part, n’entre pas dans la caisse</div>
       <div class="bar" style="background:rgba(255,255,255,.08);margin-top:10px"><i style="width:${Math.round(k * 100 / n)}%;background:#22c55e"></i></div><div class="s" style="margin-top:4px">${k} / ${L.length} membres ont cotisé</div>
       ${rows ? `<input class="f" type="search" placeholder="Rechercher un membre" oninput="const q=norm(this.value).trim();this.parentNode.querySelectorAll('[data-n]').forEach(e=>e.style.display=!q||e.dataset.n.includes(q)?'':'none')"><div style="max-height:420px;overflow:auto;margin-top:6px">${rows}</div>` : ''}
-      <div style="margin-top:12px">${x.ouverte ? btnS('Clôturer cette cotisation', `spClose(${x.id},false)`, 'gray') : btnS('Rouvrir', `spClose(${x.id},true)`, 'gray')}</div></div>`; }).join('');
+      <div style="margin-top:12px">${x.ouverte ? btnS('Clôturer cette cotisation', `spClose(${x.id},false)`, 'gray') : `<div class="g2" style="margin-top:0">${btnS('Rouvrir', `spClose(${x.id},true)`, 'gray')}${btnS('Supprimer', `spDel(${x.id})`, 'red')}</div><div class="s" style="margin-top:6px">Une fois l’événement terminé, supprime-la : elle disparaîtra de l’application.</div>`}</div></div>`; }).join('');
   const alerte = SP.stats ? '' : `<div class="err">Les totaux des cotisations clôturées peuvent être faux : exécute le fichier 10-cotis-stats.sql dans Supabase.</div>`;
   return alerte + form + blocs;
 }
@@ -787,6 +787,16 @@ async function spNew(e) {
 }
 async function spPay(id, mid) { const x = SP.list.find(c => c.id === id); if (!confirm(`Valider le paiement de ${SIT[mid] || 'ce membre'} pour « ${x ? x.titre : 'cette cotisation'} »${x ? ' (' + num(x.montant) + ' FCFA)' : ''} ?\nLa caisse ne sera pas modifiée.`)) return; const { error } = await SB.from('amd_cotis_paiements').insert({ cotisation_id: id, member_id: mid }); if (error && !/duplicate|unique/i.test(error.message)) alert(error.message); fill(); }
 async function spUnpay(id, mid) { if (!confirm('Annuler ce paiement ?')) return; const { error } = await SB.from('amd_cotis_paiements').delete().eq('cotisation_id', id).eq('member_id', mid); if (error) alert(error.message); fill(); }
+async function spDel(id) {
+  const x = SP.list.find(c => c.id === id); if (!x) return;
+  const n = spNb(id);
+  if (!confirm(`Supprimer définitivement « ${x.titre} » ?\nLa cotisation et la liste des ${n} paiement(s) seront effacées pour tout le monde.\nCette action est irréversible.`)) return;
+  const { error: e1 } = await SB.from('amd_cotis_paiements').delete().eq('cotisation_id', id);
+  if (e1) { alert(e1.message); return; }
+  const { data, error } = await SB.from('amd_cotis_speciales').delete().eq('id', id).select();
+  if (error || !data.length) alert(error ? error.message : "Suppression refusée : exécute d'abord le fichier 13-suppression-cotisation.sql dans Supabase.");
+  fill();
+}
 async function spClose(id, open) {
   if (!confirm(open ? 'Rouvrir cette cotisation ?' : 'Clôturer cette cotisation ? Elle disparaîtra de l’accueil des membres.')) return;
   const { error } = await SB.from('amd_cotis_speciales').update({ ouverte: open, cloturee_le: open ? null : new Date().toISOString() }).eq('id', id); if (error) alert(error.message); fill();
