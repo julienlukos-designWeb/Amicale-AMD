@@ -128,22 +128,14 @@ body{background:var(--bg)!important;font-family:Inter,system-ui,-apple-system,"S
 .k3,.k3[style]{background:var(--sf)!important;box-shadow:none!important;color:var(--tx)}
 .k3 .s{color:var(--mu)}
 button.c,button.k3{cursor:pointer}button.c:active,button.k3:active{transform:none}
-.b{box-shadow:none!important;text-shadow:none!important;background:var(--c)!important;border-radius:12px;min-height:48px}
-.b:active{transform:scale(.98)!important}
+.b{--c:#2563EB;--d:#1E3A8A;text-shadow:none!important;border-radius:14px;min-height:50px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),var(--c)!important;box-shadow:0 5px 0 var(--d),0 10px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.b:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--d),0 3px 6px rgba(0,0,0,.4)!important}
 .b.pri{color:#1A1406!important}
-.b{--c:#2A3448}
-.b[style*="#2563eb"],.b[style*="#15803d"],.b[style*="#facc15"]{background:var(--ac)!important;color:#1A1406!important}
-.b[style*="#4b5563"],.b[style*="#7c3aed"]{background:#2A3448!important}
-.b[style*="#dc2626"]{background:#B91C1C!important}
 .sm{min-height:44px!important}
-.tl,.tl[style]{background:var(--sf)!important;border:1px solid var(--bd)!important;box-shadow:none!important;color:var(--tx)}
-.tl:active{transform:scale(.98)}
-.tl small{color:var(--mu)}
-.tl .ti{background:var(--bd);color:var(--ac)}
-.tl .tb{background:var(--ac);color:#1A1406;box-shadow:none}
+
 .bn{background:#0B0F1A;border-top:1px solid var(--bd)}
 .bn button{color:var(--mu);font-size:11px}
-.bn button.on{background:none!important;box-shadow:none!important;color:var(--ac)!important}
+.bn button.on{background:rgba(245,184,46,.16)!important;box-shadow:none!important;color:var(--ac)!important}
 .bn .bdg{background:var(--ac);color:#1A1406}
 .tabs,.seg2{background:var(--sf);border:1px solid var(--bd)}
 .tabs button.on,.seg2 button.on{background:var(--ac)!important;color:#1A1406!important;box-shadow:none!important}
@@ -168,6 +160,13 @@ button.c,button.k3{cursor:pointer}button.c:active,button.k3:active{transform:non
 .mrow .av{width:40px;height:40px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
 .mrow .chv{color:var(--mu);transition:transform .15s}.mrow[open] .chv{transform:rotate(90deg)}
 .mdet{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+button.c{box-shadow:0 4px 0 #090C15!important}
+.k3d{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:#fff;border:0;border-radius:18px;padding:16px 18px;cursor:pointer;margin-bottom:6px;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),var(--c);box-shadow:0 6px 0 var(--d),0 14px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .08s,box-shadow .08s}
+.k3d:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d),0 4px 8px rgba(0,0,0,.4)}
+.k3d .s,.k3d .lab{color:rgba(255,255,255,.88)!important}
+.k3d .tag{background:rgba(0,0,0,.25)!important;color:#fff!important}
+.k3d .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);font-weight:700;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -206,8 +205,8 @@ const peutVoir = p => isAdm() || (isTres() && TRESP.includes(p));
 const peutPublier = k => isAdm() || (isTres() && k === 'annonce');   // le trésorier publie les annonces
 const simple = p => !['admin', 'owner', 'tresorier'].includes(p.role);   // compte de membre ordinaire
 const BURGER = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-const COL = {teal:['#2A3448','#2A3448'], blue:['#2A3448','#2A3448'], green:['#F5B82E','#F5B82E'], red:['#B91C1C','#B91C1C'], gray:['#2A3448','#2A3448'], vio:['#2A3448','#2A3448'], or:['#F5B82E','#F5B82E']};
-const btn = (t, fn, c) => `<button class="b${c === 'green' || c === 'or' ? ' pri' : ''}" style="--c:${COL[c][0]};--d:${COL[c][1]}" onclick="${fn}">${t}</button>`;
+const COL = {teal:['#0D9488','#134E4A'], blue:['#2563EB','#1E3A8A'], green:['#16A34A','#14532D'], red:['#DC2626','#7F1D1D'], gray:['#4B5563','#1F2937'], vio:['#7C3AED','#4C1D95'], or:['#F5B82E','#A16207']};
+const btn = (t, fn, c) => `<button class="b${c === 'or' ? ' pri' : ''}" style="--c:${COL[c][0]};--d:${COL[c][1]}" onclick="${fn}">${t}</button>`;
 const IC = { home: 'M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z', user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0', wallet: 'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l2-3h12M16 14h2', users: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20a7 7 0 0114 0M17 4a3.5 3.5 0 010 7M22 20a7 7 0 00-4-6', inbox: 'M4 13l2-8h12l2 8M4 13v6h16v-6M4 13h5l1 2h4l1-2h5', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', out: 'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9' };
 const ico = n => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 
@@ -413,12 +412,12 @@ async function homeV() {
   <section class="c"><div class="m" style="align-items:baseline"><span class="lab">Ce que je dois</span><b style="font-size:22px;color:${du ? 'var(--ac)' : '#4ADE80'}">${du ? fcfa(du) : 'À jour ✓'}</b></div>
     <div style="margin-top:6px">${dues.map(x => `<div class="row"><div style="min-width:0"><div style="font-weight:600;font-size:15px">${x.t}</div><div class="s" style="margin-top:2px">${x.s}</div></div><span class="tag" style="background:${x.ok ? '#15803d' : '#c2410c'}">${x.ok ? 'Payée' : 'À payer'}</span></div>`).join('')}</div>
     <div style="margin-top:10px">${btn('Voir mes paiements', "go('profile')", 'or')}</div></section>
-  ${OPEN.map(x => { const n = spNb(x.id); return `<section class="c"><div class="m"><span class="lab">Cotisation en cours</span>${x.date_limite ? `<span class="s">avant le ${dfr(x.date_limite)}</span>` : ''}</div>
+  ${OPEN.map(x => { const n = spNb(x.id); return `<button class="k3d" style="--c:#EA580C;--d:#7C2D12" onclick="voirQui(${x.id})"><div class="m"><span class="lab">Cotisation en cours</span>${x.date_limite ? `<span class="s">avant le ${dfr(x.date_limite)}</span>` : ''}</div>
     <div style="font-weight:700;font-size:18px;margin-top:8px">${esc(x.titre)}</div><div class="s" style="font-size:14px;margin-top:2px">${num(x.montant)} FCFA par membre</div>
     <div class="m" style="font-size:14px;margin-top:12px"><span><b>${n}</b> membre${n > 1 ? 's ont' : ' a'} cotisé</span><span><b>${fcfa(n * x.montant)}</b> collectés</span></div>
-    <button class="lnk" style="margin-top:12px;font-size:14px" onclick="voirQui(${x.id})">Voir qui a cotisé →</button></section>`; }).join('')}
-  <button class="c" onclick="go('budget')" style="text-align:left;font:inherit;width:100%"><span class="lab">Caisse de l’amicale</span><div style="font-size:30px;font-weight:800;letter-spacing:-.5px;margin-top:6px">${fcfa((b.opening || 0) + b.entrees - b.depenses)}</div>
-    <div class="m" style="font-size:14px;margin-top:6px"><span class="s" style="font-size:14px">Somme disponible en banque</span><span style="color:var(--ac);font-weight:700">Détail →</span></div></button>
+    <span class="go">Voir qui a cotisé →</span></button>`; }).join('')}
+  <button class="k3d" style="--c:#16A34A;--d:#14532D" onclick="go('budget')"><span class="lab">Caisse de l’amicale</span><div style="font-size:30px;font-weight:800;letter-spacing:-.5px;margin-top:6px">${fcfa((b.opening || 0) + b.entrees - b.depenses)}</div>
+    <div class="m" style="font-size:14px;margin-top:6px"><span class="s" style="font-size:14px">Somme disponible en banque</span><span class="go" style="margin-top:0">Détail →</span></div></button>
   <div style="font-weight:700;font-size:17px;padding:4px 2px 0">Nouvelles</div>
   ${(epg || []).map(epingleCarte).join('')}
   <div id="notifbox"></div>`;
@@ -521,7 +520,7 @@ async function situationV() {
     return `<details class="mrow" data-n="${esc(norm(p.first_name + ' ' + p.last_name + ' ' + (tel || '')))}"><summary><span class="av">${esc(ini.toUpperCase())}</span><span style="flex:1;min-width:0"><b style="display:block;font-weight:600;font-size:15px">${esc(p.first_name)} ${esc(p.last_name)}</b>${tel ? `<span class="s" style="display:block">${esc(tel)}</span>` : ''}</span><span class="tag" style="background:${p.manq ? '#c2410c' : '#15803d'}">${p.st}</span><span class="chv">${CHEV('M9 5l7 7-7 7')}</span></summary>
     <div class="mdet"><div style="display:flex;gap:8px;flex-wrap:wrap">${chip(p.t1, 'T1 ' + (p.t1 ? 'payée' : 'non payée'))}${chip(p.t2, 'T2 ' + (p.t2 ? 'payée' : 'non payée'))}${OPEN.map(x => chip(spOk(x, p), esc(x.titre))).join('')}${chip(p.fiancailles > 0, 'Fiançailles ' + p.fiancailles + '/1')}${chip(!!p.groupe, p.groupe ? EVL[p.groupe] + ' 1/1' : 'Mar./Circ./Comm. 0/1')}${chip(p.baptemes > 0, 'Baptêmes ' + p.baptemes + '/4')}${chip(p.deces > 0, 'Décès ' + p.deces)}</div>
     ${tel ? `<a href="tel:${esc(String(tel).replace(/\s/g, ''))}" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--ac);text-decoration:none">${ico('phone')}Appeler ${esc(p.first_name)}</a>` : ''}
-    ${isGest() ? `${!p.t1 || !p.t2 ? `<div class="g2">${!p.t1 ? btnS('Valider Tranche 1', `pay('${p.member_id}',1)`, 'green') : ''}${!p.t2 ? btnS('Valider Tranche 2', `pay('${p.member_id}',2)`, 'green') : ''}</div>` : ''}<div class="g2" style="margin-top:10px">${btnS('Gérer la situation', `openEvent('${p.member_id}')`, 'gray')}${p.manq ? btnS('Rappeler', `rappeler('${p.member_id}')`, 'gray') : ''}</div>` : ''}</div></details>`; }).join('');
+    ${isGest() ? `${!p.t1 || !p.t2 ? `<div class="g2">${!p.t1 ? btnS('Valider Tranche 1', `pay('${p.member_id}',1)`, 'green') : ''}${!p.t2 ? btnS('Valider Tranche 2', `pay('${p.member_id}',2)`, 'green') : ''}</div>` : ''}<div class="g2" style="margin-top:10px">${btnS('Gérer la situation', `openEvent('${p.member_id}')`, 'blue')}${p.manq ? btnS('🔔 Rappeler', `rappeler('${p.member_id}')`, 'red') : ''}</div>` : ''}</div></details>`; }).join('');
   const cfg = isGest() ? `<form class="c" onsubmit="saveAmt(event)"><label class="s">Montant d'une tranche (FCFA)<input class="f" name="amt" type="number" min="0" step="1" inputmode="numeric" value="${amt}" required></label>
     <button class="b sm" style="width:100%;margin-top:12px">Enregistrer le montant</button></form>` : '';
   const seg = (k, t) => `<button class="${SITF === k ? 'on' : ''}" onclick="SITF='${k}';fill()">${t}</button>`;
@@ -675,13 +674,14 @@ function pickPdf(inp) {
   if (f.size > 10 * 1024 * 1024) { alert('PDF trop lourd (10 Mo maximum).'); inp.value = ''; return; }
   NEWPDF = f; $('#pp').innerHTML = `<div class="s" style="margin-top:10px">PDF choisi : ${esc(f.name)}</div>`;
 }
-const epingleCarte = p => `<div class="c k3" style="--c:#a16207;--d:#713f12">
+const epingleCarte = p => `<div class="k3d" style="--c:#B7791F;--d:#713F12" role="button" tabindex="0" onclick="go('annonce')">
   <div class="m"><span style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1px">${ico('pin')}ANNONCE ÉPINGLÉE</span><span style="font-size:12px;opacity:.85">${dfr(p.created_at.slice(0, 10))}</span></div>
   ${p.photo ? `<img src="${esc(p.photo)}" alt="" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px">` : ''}
   ${p.title ? `<div style="font-weight:800;font-size:17px;margin-top:8px">${esc(p.title)}</div>` : ''}
   ${p.body ? `<div style="font-size:14px;line-height:1.55;margin-top:6px;white-space:pre-wrap">${esc(p.body)}</div>` : ''}
-  ${p.file_url ? `<a class="b sm" href="${esc(p.file_url)}" target="_blank" rel="noopener" style="--c:#2563eb;--d:#1e3a8a;text-decoration:none;margin-top:10px">Ouvrir le PDF</a>` : ''}
-  ${peutPublier('annonce') ? `<div style="margin-top:12px">${btnS('Retirer l’épingle', `pinPost(${p.id},false)`, 'gray')}</div>` : ''}</div>`;
+  ${p.file_url ? `<a class="b sm" href="${esc(p.file_url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="--c:#2563eb;--d:#1e3a8a;text-decoration:none;margin-top:10px">Ouvrir le PDF</a>` : ''}
+  <span class="go">Lire les annonces →</span>
+  ${peutPublier('annonce') ? `<div style="margin-top:12px">${btnS('Retirer l’épingle', `event.stopPropagation();pinPost(${p.id},false)`, 'gray')}</div>` : ''}</div>`;
 async function pinPost(id, v) {
   const { error } = await SB.from('amicale_posts').update({ epingle: v }).eq('id', id);
   if (error) { alert('Impossible : ' + error.message); return; }
