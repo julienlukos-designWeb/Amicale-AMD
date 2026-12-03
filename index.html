@@ -167,6 +167,9 @@ button.c{box-shadow:0 4px 0 #090C15!important}
 .k3d .s,.k3d .lab{color:rgba(255,255,255,.88)!important}
 .k3d .tag{background:rgba(0,0,0,.25)!important;color:#fff!important}
 .k3d .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.22);font-weight:700;font-size:14px}
+.pwb{position:relative;display:block}.pwb .f{padding-right:56px}
+.eye{position:absolute;right:4px;top:calc(50% + 3px);transform:translateY(-50%);width:46px;height:42px;border:0;border-radius:10px;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer}
+.eye:focus-visible{outline:2px solid #3b82f6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -200,7 +203,7 @@ const isOwn = () => me && me.role === 'owner';
 // Trésorier : caisse, cotisations, inscriptions (valider / supprimer un compte membre) et notifications
 const isTres = () => me && me.role === 'tresorier';
 const isGest = () => isAdm() || isTres();
-const TRESP = ['admin', 'requests', 'members', 'cotis', 'event', 'global', 'notify'];
+const TRESP = ['admin', 'requests', 'members', 'cotis', 'event', 'global', 'notify', 'mdp'];
 const peutVoir = p => isAdm() || (isTres() && TRESP.includes(p));
 const peutPublier = k => isAdm() || (isTres() && k === 'annonce');   // le trésorier publie les annonces
 const simple = p => !['admin', 'owner', 'tresorier'].includes(p.role);   // compte de membre ordinaire
@@ -237,6 +240,7 @@ async function boot() {
 }
 
 function authView() {
+  if (tab === 'mdp') return mdpView();
   const up = tab === 'up';
   return `<div class="ctr"><div class="big">${logo()}</div><div style="font-weight:800;font-size:17px">${esc(BR.name)}</div><div class="s">${SLOGAN}</div>
   <div class="tabs"><button class="${up ? '' : 'on'}" onclick="setTab('in')">Connexion</button><button class="${up ? 'on' : ''}" onclick="setTab('up')">Créer un compte</button></div>
@@ -246,11 +250,71 @@ function authView() {
   <label class="s" style="display:block;margin-top:10px">Numéro de téléphone<input class="f" name="ph" type="tel" required autocomplete="tel"></label>
   <label class="s" style="display:block;margin-top:10px">Mot de passe${up ? ' (6 caractères minimum)' : ''}<input class="f" name="pw" type="password" required minlength="6" autocomplete="${up ? 'new-password' : 'current-password'}"></label>
   <button class="b" style="width:100%;margin-top:18px;--c:${up ? '#15803d' : '#2563eb'};--d:${up ? '#14532d' : '#1e3a8a'}">${up ? 'Créer mon compte' : 'Se connecter'}</button></form>
-  ${up ? '<div class="s">Un administrateur validera ton compte avant ta première connexion.</div>' : ''}
+  ${up ? '<div class="s">Un administrateur validera ton compte avant ta première connexion.</div>' : '<button class="ilater" style="margin-top:0;color:var(--ac);font-weight:700;text-decoration:none" onclick="setTab(\'mdp\')">Mot de passe oublié ?</button>'}
   ${instLien()}
   <div class="ft">${FOOT}</div></div><div id="pushgate"></div>`;
 }
-function setTab(t) { tab = t; msg = ''; render(); }
+// Bouton « œil » dans chaque champ mot de passe : afficher / masquer ce que l'on tape
+const OEIL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OEIL_X = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.7 10.7 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.1M6.6 6.6A17 17 0 002 12s3.5 7 10 7a10 10 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
+function oeils() {
+  document.querySelectorAll('#app input[type=password]').forEach(i => {
+    const w = document.createElement('span'); w.className = 'pwb'; i.parentNode.insertBefore(w, i); w.appendChild(i);
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'eye'; bt.innerHTML = OEIL; bt.setAttribute('aria-label', 'Afficher le mot de passe');
+    bt.onclick = () => { const v = i.type === 'password'; i.type = v ? 'text' : 'password'; bt.innerHTML = v ? OEIL_X : OEIL; bt.setAttribute('aria-label', v ? 'Masquer le mot de passe' : 'Afficher le mot de passe'); i.focus(); };
+    w.appendChild(bt);
+  });
+}
+function setTab(t) { tab = t; msg = ''; msgOk = false; render(); }
+
+/* ---------- Mot de passe oublié ----------
+   Les comptes utilisent une fausse adresse (numéro@amicale-c17.com) : aucun e-mail de récupération n'est possible.
+   Le membre choisit lui-même un nouveau mot de passe ; un administrateur ou le trésorier l'appelle pour vérifier,
+   puis valide. Le nouveau mot de passe fonctionne aussitôt. (Fichier 14-mot-de-passe-oublie.sql) */
+let msgOk = false, MDPN = 0;
+function mdpView() {
+  return `<div class="ctr"><div class="big">${logo()}</div><div style="font-weight:800;font-size:17px">${esc(BR.name)}</div>
+  <div style="font-weight:800;font-size:21px">Mot de passe oublié</div>
+  ${msgOk ? '' : `<div class="s" style="line-height:1.5;font-size:14px">Choisis un nouveau mot de passe. Un administrateur ou le trésorier t’appellera pour vérifier que c’est bien toi, puis validera ta demande.</div>`}
+  ${msg ? `<div class="${msgOk ? 'ok' : 'err'}" role="alert" style="font-size:14px;line-height:1.5">${esc(msg)}</div>` : ''}
+  ${msgOk ? '' : `<form class="left" onsubmit="mdpDemande(event)">
+  <label class="s" style="display:block">Numéro de téléphone de ton compte<input class="f" name="ph" type="tel" required autocomplete="tel"></label>
+  <label class="s" style="display:block;margin-top:10px">Nouveau mot de passe (6 caractères minimum)<input class="f" name="pw" type="password" required minlength="6" autocomplete="new-password"></label>
+  <label class="s" style="display:block;margin-top:10px">Confirme le nouveau mot de passe<input class="f" name="pw2" type="password" required minlength="6" autocomplete="new-password"></label>
+  <button class="b" style="width:100%;margin-top:18px;--c:#2563eb;--d:#1e3a8a">Envoyer la demande</button></form>`}
+  ${btn('Retour à la connexion', "setTab('in')", 'gray')}
+  <div class="ft">${FOOT}</div></div><div id="pushgate"></div>`;
+}
+async function mdpDemande(e) {
+  e.preventDefault(); const f = new FormData(e.target), ph = digits(f.get('ph')), pw = f.get('pw');
+  msgOk = false;
+  if (ph.length < 6) { msg = 'Numéro de téléphone invalide.'; return render(); }
+  if (pw !== f.get('pw2')) { msg = 'Les deux mots de passe ne sont pas identiques.'; return render(); }
+  e.target.querySelector('button').disabled = true;
+  const { data, error } = await SB.rpc('amd_mdp_demander', { p_phone: ph, p_password: pw });
+  if (error) msg = /function|schema cache|not find/i.test(error.message) ? 'Fonction indisponible pour le moment : préviens un administrateur.' : error.message;
+  else if (data === 'inconnu') msg = 'Aucun compte n’est inscrit avec ce numéro. Vérifie le numéro ou crée un compte.';
+  else if (data === 'trop') msg = 'Tu as déjà envoyé plusieurs demandes aujourd’hui. Attends qu’un administrateur t’appelle.';
+  else { msgOk = true; msg = 'Demande envoyée ✓ Un administrateur ou le trésorier va t’appeler pour vérifier puis valider. Tu pourras ensuite te connecter avec ton nouveau mot de passe.'; }
+  render();
+}
+async function mdpV() {
+  const { data, error } = await SB.rpc('amd_mdp_liste');
+  if (error) return `<div class="err">Fonction indisponible : exécute d’abord le fichier 14-mot-de-passe-oublie.sql dans Supabase. (${esc(error.message)})</div>`;
+  MDPN = (data || []).length; setBadges();
+  const aide = `<div class="s" style="font-size:14px;line-height:1.5">Avant de valider, <b>appelle le membre</b> au numéro de son compte pour vérifier que la demande vient bien de lui. Une fois validé, son nouveau mot de passe marche tout de suite et il est déconnecté de ses autres téléphones.</div>`;
+  if (!MDPN) return aide + '<div class="c s">Aucune demande en attente.</div>';
+  const quand = d => { const x = new Date(d); return x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' à ' + x.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  return aide + data.map(d => `<div class="c"><div class="m"><div style="min-width:0"><div style="font-weight:700">${esc(d.first_name)} ${esc(d.last_name)}</div><div class="s">${esc(d.phone)} · demandé le ${quand(d.created_at)}</div></div><span class="tag" style="background:#c2410c">En attente</span></div>
+    <a href="tel:${esc(String(d.phone || '').replace(/\s/g, ''))}" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--ac);text-decoration:none">${ico('phone')}Appeler ${esc(d.first_name)}</a>
+    <div class="g2">${btn('Valider', `mdpTraiter(${Number(d.id)},true)`, 'green')}${btn('Refuser', `mdpTraiter(${Number(d.id)},false)`, 'red')}</div></div>`).join('');
+}
+async function mdpTraiter(id, ok) {
+  if (!confirm(ok ? 'Valider le nouveau mot de passe ?\nAs-tu bien vérifié par téléphone que la demande vient du membre ?' : 'Refuser cette demande ?')) return;
+  const { error } = await SB.rpc('amd_mdp_traiter', { p_id: id, p_valider: ok });
+  if (error) alert(error.message); else if (ok) alert('Mot de passe changé ✓ Préviens le membre qu’il peut se connecter avec son nouveau mot de passe.');
+  fill();
+}
 async function signin(e) {
   e.preventDefault(); const f = new FormData(e.target);
   const { error } = await SB.auth.signInWithPassword({ email: mail(f.get('ph')), password: f.get('pw') });
@@ -273,7 +337,7 @@ function stateView(icon, titre, texte) {
   ${btn('Actualiser', 'boot()', 'blue')}${btn('Se déconnecter', 'logout()', 'gray')}${instLien()}<div class="ft">${FOOT}</div></div><div id="pushgate"></div>`;
 }
 
-const TITRES = { notify: 'Notifications', settings: 'Paramètres', home: 'Accueil', profile: 'Mon compte', budget: 'Caisse de l’amicale', situation: 'Situation des membres', requests: 'Inscriptions', members: 'Membres', amicale: 'La vie de l’amicale', admin: 'Espace Admin', cotis: 'Cotisations', guide: 'Bienvenue' };
+const TITRES = { notify: 'Notifications', settings: 'Paramètres', home: 'Accueil', profile: 'Mon compte', budget: 'Caisse de l’amicale', situation: 'Situation des membres', requests: 'Inscriptions', members: 'Membres', amicale: 'La vie de l’amicale', admin: 'Espace Admin', cotis: 'Cotisations', guide: 'Bienvenue', mdp: 'Mots de passe oubliés' };
 const stat = (l, v, fn, c) => `<button class="b stat" style="--c:${COL[c][0]};--d:${COL[c][1]}" onclick="${fn}"><span>${l}</span><b>${v}</b></button>`;
 Object.assign(IC, { star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z', bell: 'M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0', doc: 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6', image: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M9 9h.01', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', heart: 'M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z', mega: 'M3 11v3h4l8 5V6L7 11zM18 9a4 4 0 010 6' });
 const PK = { honneur: { t: "Page d'honneur", ex: 'Titre ou année', thumb: 1 }, rappel: { t: 'Rappel important' }, annonce: { t: 'Annonces' }, statuts: { t: 'Statuts', pdf: 1 }, reglement: { t: 'Règlement intérieur', pdf: 1 }, image: { t: "Images de l'amicale", noTitle: 1 }, morts: { t: 'À nos morts', ex: 'Naissance – Décès', thumb: 1 } };
@@ -281,8 +345,8 @@ Object.keys(PK).forEach(k => TITRES[k] = PK[k].t); TITRES.event = 'Situation du 
 IC.chart = 'M4 20V10M10 20V4M16 20v-7M22 20H2';
 const EVL = { fiancailles: 'Fiançailles', mariage: 'Mariage', circoncision: 'Circoncision', communion: 'Communion', bapteme: 'Baptême', deces: 'Décès' };
 const REL = { pere: 'Père', mere: 'Mère', enfant: 'Enfant', conjoint: 'Conjoint(e)', frere: 'Frère', soeur: 'Sœur' };
-const TABOF = p => p === 'global' ? (isGest() && PREV !== 'amicale' ? 'admin' : 'amicale') : ({ home: 'home', profile: 'profile', budget: 'budget', admin: 'admin', requests: 'admin', members: 'admin', cotis: 'admin', notify: 'admin', settings: 'admin', event: 'admin', spwho: MAINP.includes(PREV) ? PREV : 'home' })[p] || 'amicale';
-const PARENT = { requests: 'admin', members: 'admin', cotis: 'admin', notify: 'admin', settings: 'admin', event: 'cotis' };
+const TABOF = p => p === 'global' ? (isGest() && PREV !== 'amicale' ? 'admin' : 'amicale') : ({ home: 'home', profile: 'profile', budget: 'budget', admin: 'admin', requests: 'admin', members: 'admin', cotis: 'admin', notify: 'admin', settings: 'admin', event: 'admin', mdp: 'admin', spwho: MAINP.includes(PREV) ? PREV : 'home' })[p] || 'amicale';
+const PARENT = { mdp: 'admin', requests: 'admin', members: 'admin', cotis: 'admin', notify: 'admin', settings: 'admin', event: 'cotis' };
 const MAINP = ['home', 'profile', 'budget', 'amicale', 'admin'];
 let PREV = null;
 function go(p) { if (p !== page && !MAINP.includes(p)) PREV = MAINP.includes(page) || p !== PREV ? page : PREV; page = p; menu = false; window.scrollTo(0, 0); render(); }
@@ -293,7 +357,7 @@ function item(p, t, ic) { return `<button class="i ${page === p ? 'a' : ''}" onc
 
 function render() {
   const a = $('#app');
-  if (!me) { a.innerHTML = authView(); pushGate(); return; }
+  if (!me) { a.innerHTML = authView(); oeils(); pushGate(); return; }
   const m = { pending: ['Compte en attente de validation', `Bonjour ${esc(me.first_name)}, ta demande a bien été envoyée. Un administrateur va la valider. Tu pourras alors accéder à la plateforme.`],
     rejected: ['Demande rejetée', 'Ta demande d\'inscription a été rejetée. Contacte un administrateur de l\'amicale.'],
     disabled: ['Compte désactivé', 'Ton compte est désactivé. Contacte un administrateur pour le réactiver.'],
@@ -319,6 +383,7 @@ async function fill() {
   else if (page === 'cotis') h = isGest() ? (COSEG === 'sp' ? await specialsV() : await situationV()) : '';
   else if (page === 'profile') h = (await profileV()) + await mesSpecialesV() + '<div id="pushbox" class="c"></div>' + instCarte() + `<button class="c" onclick="lsSet('amd_guide_vu','');go('guide')" style="display:flex;justify-content:space-between;align-items:center;color:var(--tx);font:inherit;font-weight:700;cursor:pointer;width:100%"><span>Comment ça marche ?</span><span style="color:#facc15">→</span></button>` + btn('Se déconnecter', 'logout()', 'gray') + `<div class="ft">${FOOT}</div>`;
   else if (page === 'notify') h = isGest() ? await notifyV() : '';
+  else if (page === 'mdp') h = isGest() ? await mdpV() : '';
   else if (page === 'settings') h = isAdm() ? await settingsV() : '';
   else if (page === 'budget') h = await budgetV();
   else if (page === 'situation') h = await situationV();
@@ -816,7 +881,8 @@ async function amicaleV() {
   <div class="c" style="padding-top:6px;padding-bottom:6px"><div style="font-weight:700;padding:10px 0 4px">Documents officiels</div>${dl('statuts', 'Statuts de l’amicale')}${dl('reglement', 'Règlement intérieur')}</div>`;
 }
 async function adminV() {
-  const [{ data: ov }, sp, { data: pm }] = await Promise.all([SB.rpc('members_overview', { y: YEAR }), loadSpeciales(), SB.rpc('amd_push_membres')]);
+  const [{ data: ov }, sp, { data: pm }, mdp] = await Promise.all([SB.rpc('members_overview', { y: YEAR }), loadSpeciales(), SB.rpc('amd_push_membres'), SB.rpc('amd_mdp_liste')]);
+  MDPN = mdp.error ? 0 : (mdp.data || []).length;
   const L = ov || [], sans2 = L.filter(p => !p.t2).length, sansN = (pm || []).filter(m => !m.nb_appareils).length, nOpen = SP.list.filter(x => x.ouverte).length;
   setTimeout(setBadges, 0);
   const A = isAdm();
@@ -824,8 +890,9 @@ async function adminV() {
   <div class="q">${tile('requests', 'inbox', '#dc2626', '#7f1d1d', 'Inscriptions', 'Valider ou rejeter les nouveaux comptes', 'tl-req')}${tile('members', 'list', '#2563eb', '#172554', 'Membres', L.length + ' actifs · rôles, renommer')}
   ${tile('cotis', 'check', '#16a34a', '#14532d', 'Cotisations', 'Tranches, exceptionnelles, rappels')}${tile('global', 'chart', '#7c3aed', '#2e1065', 'Bilan de l’année', 'Qui est à jour, totaux')}
   ${A ? tile('annonce', 'pen', '#c2410c', '#431407', 'Publier', 'Annonce, rappel, honneur, documents') : tile('annonce', 'pen', '#c2410c', '#431407', 'Annonces', 'Publier, épingler, supprimer')}${tile('notify', 'bell', '#0d9488', '#134e4a', 'Notifications', 'Envoyer un message')}</div>
+  <button class="tl" style="--c:#b45309;--d:#431407;min-height:0;flex-direction:row;align-items:center" onclick="go('mdp')"><span class="tb" id="tl-mdp" style="display:none"></span><span class="ti">${ico('help')}</span><span style="flex:1"><b>Mots de passe oubliés</b><br><small>Valider les demandes de nouveau mot de passe</small></span><span>→</span></button>
   ${A ? `<button class="c" onclick="go('settings')" style="display:flex;gap:12px;align-items:center;color:var(--tx);font:inherit;cursor:pointer;width:100%;text-align:left"><span style="width:38px;height:38px;border-radius:11px;background:#374151;display:grid;place-items:center;flex:none">${ico('gear')}</span><span style="flex:1"><b>Paramètres</b><br><span class="s">Nom, logo, notifications obligatoires</span></span><span style="color:#facc15">→</span></button>` : ''}
-  <div class="c k3" style="--c:#a16207;--d:#422006"><b style="font-size:16px">À faire</b><div class="m" style="margin-top:8px"><span>Inscriptions en attente</span><b>${PENDING}</b></div><div class="m" style="margin-top:6px"><span>Membres sans tranche 2 (${YEAR})</span><b>${sans2}</b></div><div class="m" style="margin-top:6px"><span>Cotisations exceptionnelles en cours</span><b>${nOpen}</b></div><div class="m" style="margin-top:6px"><span>Membres sans notifications</span><b>${sansN}</b></div></div>`;
+  <div class="c k3" style="--c:#a16207;--d:#422006"><b style="font-size:16px">À faire</b><div class="m" style="margin-top:8px"><span>Inscriptions en attente</span><b>${PENDING}</b></div><div class="m" style="margin-top:6px"><span>Mots de passe à valider</span><b>${MDPN}</b></div><div class="m" style="margin-top:6px"><span>Membres sans tranche 2 (${YEAR})</span><b>${sans2}</b></div><div class="m" style="margin-top:6px"><span>Cotisations exceptionnelles en cours</span><b>${nOpen}</b></div><div class="m" style="margin-top:6px"><span>Membres sans notifications</span><b>${sansN}</b></div></div>`;
 }
 async function mesSpecialesV() {
   await loadSpeciales(); if (!SP.list.length) return '';
@@ -908,13 +975,16 @@ async function purge(id) {
   if (error) alert(error.message + ' (le fichier 8-suppression-definitive.sql a-t-il été exécuté ?)'); fill();
 }
 function setBadges() {
-  const b = $('#bd-adm'); if (b) { b.textContent = PENDING; b.style.display = PENDING ? 'flex' : 'none'; }
+  const b = $('#bd-adm'), n = PENDING + MDPN; if (b) { b.textContent = n; b.style.display = n ? 'flex' : 'none'; }
+  const w = $('#tl-mdp'); if (w) { w.textContent = MDPN; w.style.display = MDPN ? 'grid' : 'none'; }
   const t = $('#tl-req'); if (t) { t.textContent = PENDING; t.style.display = PENDING ? 'grid' : 'none'; }
 }
 async function refreshPending() {
   if (!me || me.status !== 'active' || !isGest()) return;
   const { count } = await SB.from('profiles').select('id', { count: 'exact', head: true }).eq('status', 'pending');
-  PENDING = count || 0; setBadges();
+  PENDING = count || 0;
+  const { data: md, error: me_ } = await SB.rpc('amd_mdp_liste'); MDPN = me_ ? 0 : (md || []).length;
+  setBadges();
 }
 setInterval(refreshPending, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPending(); });
