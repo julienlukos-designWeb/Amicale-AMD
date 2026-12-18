@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1320">
+<script>/* Thème : automatique (réglage du téléphone), clair ou sombre */
+(function(){var t='auto';try{t=localStorage.getItem('amd_theme')||'auto'}catch(e){}
+var clair=t==='clair'||(t==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);
+document.documentElement.classList.toggle('clair',clair);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=clair?'#FFFFFF':'#0E1320'})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -171,6 +175,49 @@ button.c{box-shadow:0 4px 0 #090C15!important}
 .eye{position:absolute;right:4px;top:calc(50% + 3px);transform:translateY(-50%);width:46px;height:42px;border:0;border-radius:10px;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer}
 .eye:focus-visible{outline:2px solid #3b82f6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===================== LISIBILITÉ =====================
+   Texte secondaire plus grand et plus contrasté, espace admin sobre (la couleur ne sert qu'aux icônes et aux pastilles),
+   thème clair automatique selon le réglage du téléphone. */
+:root{--mu:#B4BDD0}
+.s{font-size:14px;line-height:1.45}
+.row{font-size:15px}.tag{font-size:12.5px}
+.tl,.tl[style]{background:var(--sf)!important;border:1px solid var(--bd)!important;color:var(--tx)!important;box-shadow:none!important}
+.tl:active{transform:scale(.98)!important;box-shadow:none!important}
+.tl small{color:var(--mu)!important;font-size:13px}
+.tl .ti{background:var(--c)!important;color:#fff}
+.tl .tb{box-shadow:none}
+.cfgamt{margin-top:2px}.cfgamt>summary{list-style:none;cursor:pointer;color:var(--mu);font-size:14px;padding:6px 2px}.cfgamt>summary::-webkit-details-marker{display:none}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.thm button{min-height:44px;border:1px solid var(--bd);border-radius:12px;background:none;color:var(--tx);font:inherit;font-size:14px;font-weight:600}
+.thm button.on{background:var(--ac);color:#1A1406;border-color:var(--ac)}
+/* --- Thème clair --- */
+html.clair{--bg:#F2F4F8;--sf:#FFFFFF;--bd:#DCE1EA;--tx:#141A2A;--mu:#4D576D;--ac:#F5B82E;--ln:#DCE1EA;color-scheme:light}
+html.clair .hd{background:rgba(255,255,255,.96)}
+html.clair .bn{background:#FFFFFF}
+html.clair .bn button.on{background:#FDF0D2!important;color:#7A4F08!important}
+html.clair .ic{background:#EEF1F6;color:var(--tx)}
+html.clair .f{background:#FFFFFF;color:var(--tx)}
+html.clair .mdet{background:#F7F8FB}
+html.clair button.c{box-shadow:0 3px 0 #DCE1EA!important}
+html.clair .ok{background:#DCFCE7;color:#14532D}
+html.clair .err{background:#FEE2E2;color:#991B1B}
+html.clair .tag[style*="#15803d"]{background:#DCFCE7!important;color:#166534!important}
+html.clair .tag[style*="#c2410c"],html.clair .tag[style*="#b45309"]{background:#FEF3C7!important;color:#92400E!important}
+html.clair .tag[style*="#4b5563"],html.clair .tag[style*="#7c3aed"],html.clair .tag[style*="rgba(0,0,0"]{background:#EEF1F6!important;color:#3F4A60!important}
+html.clair .tag[style*="#b91c1c"]{background:#FEE2E2!important;color:#991B1B!important}
+html.clair .tag[style*="#0f766e"]{background:#CCFBF1!important;color:#115E59!important}
+html.clair .tag[style*="#2563eb"]{background:#DBEAFE!important;color:#1E40AF!important}
+html.clair .c [style*="color:#d1fae5"],html.clair .c [style*="color:#dbe6ff"],html.clair .c [style*="color:#ede9fe"],html.clair .c [style*="color:#e0e7ff"],html.clair .c [style*="color:#c7d2fe"],html.clair .c [style*="color:#dbeafe"],html.clair .c [style*="color:#fef3c7"],html.clair .c [style*="color:#fde68a"],html.clair .c [style*="color:#d6dbe6"],html.clair .c [style*="color:#C9D0DE"]{color:var(--mu)!important}
+html.clair .c [style*="color:#4ADE80"],html.clair [style*="color:#4ADE80"]{color:#15803D!important}
+html.clair .c [style*="background:#14532d"]{background:#DCFCE7!important}
+html.clair .c [style*="background:#86efac"]{background:#16A34A!important}
+html.clair .nf .nb{color:#3F4A60}
+html.clair .mrow .av{background:#EEF1F6}
+html.clair .dr{background:#FFFFFF;color:var(--tx)}html.clair .dr .i{color:#2A3247}html.clair .dr .i.a{background:#FDF0D2;color:#5C3D06}
+html.clair .ibox{background:#FFFFFF;color:var(--tx);box-shadow:0 24px 50px rgba(20,26,42,.25)}
+html.clair .istep{background:#F7F8FB;border-color:var(--bd)}html.clair .isteps{color:#2A3247}html.clair .ik{background:#EEF1F6}
+html.clair .gate{background:var(--bg)}
+html.clair .eye{color:var(--mu)}
 </style>
 </head>
 <body>
@@ -374,6 +421,17 @@ function render() {
   setBadges(); refreshPending(); fill();
 }
 
+function themeCarte() {
+  const t = lsGet('amd_theme') || 'auto', b = (k, l) => `<button class="${t === k ? 'on' : ''}" onclick="setTheme('${k}')">${l}</button>`;
+  return `<div class="c"><b>Affichage</b><div class="s" style="margin-top:4px">« Auto » suit le réglage clair ou sombre de ton téléphone.</div><div class="thm">${b('auto', 'Auto')}${b('clair', '☀️ Clair')}${b('sombre', '🌙 Sombre')}</div></div>`;
+}
+function setTheme(t) {
+  lsSet('amd_theme', t);
+  const clair = t === 'clair' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.classList.toggle('clair', clair);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = clair ? '#FFFFFF' : '#0E1320';
+  fill();
+}
 async function fill() {
   const c = $('#c'); let h = '';
   if (page === 'home') h = await homeV();
@@ -381,7 +439,7 @@ async function fill() {
   else if (page === 'amicale') h = await amicaleV();
   else if (page === 'admin') h = isGest() ? await adminV() : '';
   else if (page === 'cotis') h = isGest() ? (COSEG === 'sp' ? await specialsV() : await situationV()) : '';
-  else if (page === 'profile') h = (await profileV()) + await mesSpecialesV() + '<div id="pushbox" class="c"></div>' + instCarte() + `<button class="c" onclick="lsSet('amd_guide_vu','');go('guide')" style="display:flex;justify-content:space-between;align-items:center;color:var(--tx);font:inherit;font-weight:700;cursor:pointer;width:100%"><span>Comment ça marche ?</span><span style="color:#facc15">→</span></button>` + btn('Se déconnecter', 'logout()', 'gray') + `<div class="ft">${FOOT}</div>`;
+  else if (page === 'profile') h = (await profileV()) + await mesSpecialesV() + '<div id="pushbox" class="c"></div>' + themeCarte() + instCarte() + `<button class="c" onclick="lsSet('amd_guide_vu','');go('guide')" style="display:flex;justify-content:space-between;align-items:center;color:var(--tx);font:inherit;font-weight:700;cursor:pointer;width:100%"><span>Comment ça marche ?</span><span style="color:#facc15">→</span></button>` + btn('Se déconnecter', 'logout()', 'gray') + `<div class="ft">${FOOT}</div>`;
   else if (page === 'notify') h = isGest() ? await notifyV() : '';
   else if (page === 'mdp') h = isGest() ? await mdpV() : '';
   else if (page === 'settings') h = isAdm() ? await settingsV() : '';
@@ -444,6 +502,27 @@ const fcfa = n => num(n) + ' FCFA';
 const dfr = d => new Date(d + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const btnS = (t, fn, c) => btn(t, fn, c).replace('class="b', 'class="b sm');
+/* Tranches « dispensées » : nouveau membre, rien à payer pour cette tranche de l'année (pas d'argent) */
+async function dispMap() {
+  const { data, error } = await SB.from('amicale_tranches').select('member_id,tranche,motif').eq('year', YEAR).eq('dispense', true);
+  const M = {}; if (!error) (data || []).forEach(x => { (M[x.member_id] = M[x.member_id] || {})[x.tranche] = x.motif || 'Nouveau membre'; }); return M;
+}
+async function nouveauMembre(id) {
+  const nom = SIT[id] || 'ce membre';
+  const { data: deja } = await SB.from('amicale_tranches').select('tranche').eq('member_id', id).eq('year', YEAR);
+  const libres = [1, 2].filter(t => !(deja || []).some(x => x.tranche === t));
+  if (!libres.length) { alert(`Les deux tranches ${YEAR} de ${nom} sont déjà validées ou dispensées.`); return; }
+  let ch = libres.length === 1 ? String(libres[0]) : prompt(`🆕 ${nom} est un nouveau membre.\nDe quelles tranches ${YEAR} le dispenser ?\n\n3 = les deux tranches (12 000 FCFA)\n1 = la tranche 1 seulement\n2 = la tranche 2 seulement`, '3');
+  if (ch === null) return; ch = String(ch).trim();
+  const T = ch === '3' ? libres : libres.filter(t => String(t) === ch);
+  if (!T.length) { alert('Choix non valide. Tape 1, 2 ou 3.'); return; }
+  const motif = prompt(`Motif de la dispense (visible par ${nom}) :`, `Nouveau membre, intégré le ${new Date().toLocaleDateString('fr-FR')}`);
+  if (motif === null) return;
+  if (!confirm(`Dispenser ${nom} de la ${T.map(t => 'tranche ' + t).join(' et de la ')} ${YEAR} ?\nIl ne devra pas ces tranches cette année. En ${YEAR + 1}, il cotisera normalement. La caisse ne change pas.`)) return;
+  const { error } = await SB.from('amicale_tranches').insert(T.map(t => ({ member_id: id, year: YEAR, tranche: t, dispense: true, motif: (motif || '').trim().slice(0, 200) || 'Nouveau membre' })));
+  alert(error ? (/duplicate|unique/i.test(error.message) ? 'Une de ces tranches est déjà validée.' : error.message) : `${nom} est enregistré comme nouveau membre : tranche(s) dispensée(s) pour ${YEAR}.`);
+  fill();
+}
 async function trancheAmt() {
   const { data } = await SB.from('amicale_settings').select('value').eq('key', 'tranche_amount').maybeSingle();
   return Number(data?.value || 0);
@@ -451,7 +530,7 @@ async function trancheAmt() {
 
 async function homeV() {
   const [{ data: sm }, { data: tr }, sp, { data: rp }, amt] = await Promise.all([SB.rpc('budget_summary'),
-    SB.from('amicale_tranches').select('tranche,validated_at').eq('member_id', me.id).eq('year', YEAR), loadSpeciales(),
+    SB.from('amicale_tranches').select('tranche,validated_at,dispense,motif').eq('member_id', me.id).eq('year', YEAR), loadSpeciales(),
     SB.from('amd_rappels').select('id,items,annee,created_at').eq('member_id', me.id).order('id', { ascending: false }).limit(5), trancheAmt()]);
   const { data: epg } = await SB.from('amicale_posts').select('id,title,body,photo,file_url,created_at').eq('kind', 'annonce').eq('epingle', true).order('created_at', { ascending: false }).limit(10);
   const b = sm || { opening: 0, entrees: 0, depenses: 0 };
@@ -462,8 +541,8 @@ async function homeV() {
   const lab = it => it === 't1' || it === 't2' ? `la tranche ${it[1]} de ${YEAR}` : (x => x ? `la cotisation « ${esc(x.titre)} » (${num(x.montant)} FCFA)` : 'une cotisation')(SP.list.find(x => 'sp:' + x.id === it));
   const OPEN = SP.list.filter(x => x.ouverte);
   // Tout ce que le membre doit, dans une seule liste : tranches de l'année + cotisations exceptionnelles en cours
-  const dues = [{ t: `Tranche 1 · ${YEAR}`, s: t1 ? 'Payée le ' + dfr(t1.validated_at) : fcfa(amt), ok: !!t1, m: amt },
-    { t: `Tranche 2 · ${YEAR}`, s: t2 ? 'Payée le ' + dfr(t2.validated_at) : fcfa(amt), ok: !!t2, m: amt }]
+  const trD = (x, n) => ({ t: `Tranche ${n} · ${YEAR}`, s: x ? (x.dispense ? 'Non due · ' + esc(x.motif || 'Nouveau membre') : 'Payée le ' + dfr(x.validated_at)) : fcfa(amt), ok: !!x, d: !!(x && x.dispense), m: amt });
+  const dues = [trD(t1, 1), trD(t2, 2)]
     .concat(OPEN.map(x => ({ t: 'Cotisation ' + spType(x.titre), s: `${esc(x.titre)} · ${fcfa(x.montant)}${x.date_limite ? ' · avant le ' + dfr(x.date_limite) : ''}`, ok: paidSp(x.id), m: Number(x.montant) })))
     .sort((a, c) => a.ok - c.ok);
   const du = dues.filter(d => !d.ok).reduce((s, d) => s + d.m, 0);
@@ -475,7 +554,7 @@ async function homeV() {
     <div style="font-weight:700;font-size:16px;margin-top:8px">Il te reste à payer :</div><div style="font-size:14px;line-height:1.6;margin-top:4px">${r.reste.map(it => '• ' + lab(it)).join('<br>')}</div>
     <div class="s" style="margin-top:8px">Ce rappel reste affiché jusqu'à la validation de ton paiement.</div></div>`).join('')}
   <section class="c"><div class="m" style="align-items:baseline"><span class="lab">Ce que je dois</span><b style="font-size:22px;color:${du ? 'var(--ac)' : '#4ADE80'}">${du ? fcfa(du) : 'À jour ✓'}</b></div>
-    <div style="margin-top:6px">${dues.map(x => `<div class="row"><div style="min-width:0"><div style="font-weight:600;font-size:15px">${x.t}</div><div class="s" style="margin-top:2px">${x.s}</div></div><span class="tag" style="background:${x.ok ? '#15803d' : '#c2410c'}">${x.ok ? 'Payée' : 'À payer'}</span></div>`).join('')}</div>
+    <div style="margin-top:6px">${dues.map(x => `<div class="row"><div style="min-width:0"><div style="font-weight:600;font-size:15px">${x.t}</div><div class="s" style="margin-top:2px">${x.s}</div></div><span class="tag" style="background:${x.d ? '#2563eb' : x.ok ? '#15803d' : '#c2410c'}">${x.d ? 'Dispensée' : x.ok ? 'Payée' : 'À payer'}</span></div>`).join('')}</div>
     <div style="margin-top:10px">${btn('Voir mes paiements', "go('profile')", 'or')}</div></section>
   ${OPEN.map(x => { const n = spNb(x.id); return `<button class="k3d" style="--c:#EA580C;--d:#7C2D12" onclick="voirQui(${x.id})"><div class="m"><span class="lab">Cotisation en cours</span>${x.date_limite ? `<span class="s">avant le ${dfr(x.date_limite)}</span>` : ''}</div>
     <div style="font-weight:700;font-size:18px;margin-top:8px">${esc(x.titre)}</div><div class="s" style="font-size:14px;margin-top:2px">${num(x.montant)} FCFA par membre</div>
@@ -490,19 +569,21 @@ async function homeV() {
 
 async function profileV() {
   const [amt, { data: pay }, { data: ov }, { data: evs }] = await Promise.all([trancheAmt(),
-    SB.from('amicale_tranches').select('id,tranche,validated_at').eq('member_id', me.id).eq('year', YEAR),
+    SB.from('amicale_tranches').select('id,tranche,validated_at,dispense,motif').eq('member_id', me.id).eq('year', YEAR),
     SB.rpc('members_overview', { y: YEAR }), SB.from('amicale_events').select('*').eq('member_id', me.id).eq('kind', 'deces')]);
   const get = t => (pay || []).find(x => x.tranche === t);
-  const paid = (pay || []).length * amt, tot = amt * 2, pct = tot ? Math.min(100, Math.round(paid * 100 / tot)) : 0;
-  const row = t => { const p = get(t); return `<div class="row"><div>Tranche ${t} · ${num(amt)}<div class="s">${p ? 'Payée le ' + dfr(p.validated_at) : 'À payer'}</div></div><span class="tag" style="background:${p ? '#15803d' : '#c2410c'}">${p ? 'Payée' : 'En attente'}</span></div>`; };
+  const nDisp = (pay || []).filter(x => x.dispense).length;
+  const paid = (pay || []).filter(x => !x.dispense).length * amt, tot = amt * (2 - nDisp), pct = tot ? Math.min(100, Math.round(paid * 100 / tot)) : 100;
+  const row = t => { const p = get(t); return p && p.dispense ? `<div class="row"><div>Tranche ${t} · non due<div class="s">${esc(p.motif || 'Nouveau membre')}</div></div><span class="tag" style="background:#2563eb">Dispensée</span></div>`
+    : `<div class="row"><div>Tranche ${t} · ${num(amt)}<div class="s">${p ? 'Payée le ' + dfr(p.validated_at) : 'À payer'}</div></div><span class="tag" style="background:${p ? '#15803d' : '#c2410c'}">${p ? 'Payée' : 'En attente'}</span></div>`; };
   const r = RL[me.role];
   const o = (ov || []).find(x => x.member_id === me.id) || { fiancailles: 0, baptemes: 0, deces: 0 };
   const fi = o.fiancailles >= 1, ma = o.groupe === 'mariage';
   const er = (t, sub, tg, col) => `<div class="row"><div>${t}<div class="s">${sub}</div></div><span class="tag" style="background:${col}">${tg}</span></div>`;
   const G = '#15803d', X = '#4b5563';
   return `<div class="c" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)"><div class="m"><div style="font-weight:800;font-size:18px">${esc(me.first_name)} ${esc(me.last_name)}</div>${r ? `<span class="tag" style="background:${r[1]}">${r[0]}</span>` : ''}</div><div style="font-size:13px;color:#dbe6ff;margin-top:4px">${esc(me.phone)}</div></div>
-  <div class="c" style="background:linear-gradient(135deg,#15803d,#166534)"><div style="font-size:13px;color:#d1fae5">Cotisations ${YEAR}</div><div style="font-size:24px;font-weight:800;margin-top:4px">${num(paid)} / ${num(tot)} FCFA</div>
-  <div style="height:12px;border-radius:6px;background:#14532d;margin-top:10px;overflow:hidden"><div style="width:${pct}%;height:100%;background:#86efac"></div></div><div style="font-size:13px;color:#d1fae5;margin-top:6px">${pct} % payé</div></div>
+  <div class="c" style="background:linear-gradient(135deg,#15803d,#166534)"><div style="font-size:13px;color:#d1fae5">Cotisations ${YEAR}</div><div style="font-size:24px;font-weight:800;margin-top:4px">${tot ? `${num(paid)} / ${num(tot)} FCFA` : `Rien à payer en ${YEAR}`}</div>
+  <div style="height:12px;border-radius:6px;background:#14532d;margin-top:10px;overflow:hidden"><div style="width:${pct}%;height:100%;background:#86efac"></div></div><div style="font-size:13px;color:#d1fae5;margin-top:6px">${tot ? pct + ' % payé' + (nDisp ? ' · 1 tranche dispensée (nouveau membre)' : '') : 'Nouveau membre : tranches dispensées cette année'}</div></div>
   <div class="c" style="padding-top:6px;padding-bottom:6px">${row(1)}${row(2)}</div>
   <div class="c" style="padding-top:8px;padding-bottom:8px"><div class="m" style="padding:6px 0;flex-wrap:wrap"><b>Mes événements</b><div style="display:flex;gap:6px"><span class="tag" style="background:${fi ? G : X}">Fiancé(e) : ${fi ? 'Oui' : 'Non'}</span><span class="tag" style="background:${ma ? G : X}">Marié(e) : ${ma ? 'Oui' : 'Non'}</span></div></div>
   ${er('Fiançailles', 'Limite : 1', o.fiancailles + '/1', fi ? X : G)}
@@ -570,7 +651,7 @@ async function delMov(id) {
 
 let SIT = {}, SITF = 'tous';
 async function situationV() {
-  const [amt, { data, error }, { data: an }] = await Promise.all([trancheAmt(), SB.rpc('members_overview', { y: YEAR }), SB.rpc('amd_annuaire'), loadSpeciales()]);
+  const [amt, { data, error }, { data: an }, , DISP] = await Promise.all([trancheAmt(), SB.rpc('members_overview', { y: YEAR }), SB.rpc('amd_annuaire'), loadSpeciales(), dispMap()]);
   if (error) return `<div class="err">${esc(error.message)}</div>`;
   SIT = {}; (data || []).forEach(p => SIT[p.member_id] = p.first_name + ' ' + p.last_name);
   const TEL = {}; (an || []).forEach(x => TEL[x.id] = x.phone); const OPEN = SP.list.filter(x => x.ouverte);
@@ -583,15 +664,15 @@ async function situationV() {
   const V = L.filter(p => SITF === 'tous' || (SITF === 'ok' ? !p.manq : p.manq));
   const rows = V.map(p => { const tel = TEL[p.member_id], ini = ((p.first_name || '')[0] || '') + ((p.last_name || '')[0] || '');
     return `<details class="mrow" data-n="${esc(norm(p.first_name + ' ' + p.last_name + ' ' + (tel || '')))}"><summary><span class="av">${esc(ini.toUpperCase())}</span><span style="flex:1;min-width:0"><b style="display:block;font-weight:600;font-size:15px">${esc(p.first_name)} ${esc(p.last_name)}</b>${tel ? `<span class="s" style="display:block">${esc(tel)}</span>` : ''}</span><span class="tag" style="background:${p.manq ? '#c2410c' : '#15803d'}">${p.st}</span><span class="chv">${CHEV('M9 5l7 7-7 7')}</span></summary>
-    <div class="mdet"><div style="display:flex;gap:8px;flex-wrap:wrap">${chip(p.t1, 'T1 ' + (p.t1 ? 'payée' : 'non payée'))}${chip(p.t2, 'T2 ' + (p.t2 ? 'payée' : 'non payée'))}${OPEN.map(x => chip(spOk(x, p), esc(x.titre))).join('')}${chip(p.fiancailles > 0, 'Fiançailles ' + p.fiancailles + '/1')}${chip(!!p.groupe, p.groupe ? EVL[p.groupe] + ' 1/1' : 'Mar./Circ./Comm. 0/1')}${chip(p.baptemes > 0, 'Baptêmes ' + p.baptemes + '/4')}${chip(p.deces > 0, 'Décès ' + p.deces)}</div>
+    <div class="mdet"><div style="display:flex;gap:8px;flex-wrap:wrap">${(DISP[p.member_id] || {})[1] ? chip(true, 'T1 dispensée (nouveau)') : chip(p.t1, 'T1 ' + (p.t1 ? 'payée' : 'non payée'))}${(DISP[p.member_id] || {})[2] ? chip(true, 'T2 dispensée (nouveau)') : chip(p.t2, 'T2 ' + (p.t2 ? 'payée' : 'non payée'))}${OPEN.map(x => chip(spOk(x, p), esc(x.titre))).join('')}${chip(p.fiancailles > 0, 'Fiançailles ' + p.fiancailles + '/1')}${chip(!!p.groupe, p.groupe ? EVL[p.groupe] + ' 1/1' : 'Mar./Circ./Comm. 0/1')}${chip(p.baptemes > 0, 'Baptêmes ' + p.baptemes + '/4')}${chip(p.deces > 0, 'Décès ' + p.deces)}</div>
     ${tel ? `<a href="tel:${esc(String(tel).replace(/\s/g, ''))}" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:600;color:var(--ac);text-decoration:none">${ico('phone')}Appeler ${esc(p.first_name)}</a>` : ''}
-    ${isGest() ? `${!p.t1 || !p.t2 ? `<div class="g2">${!p.t1 ? btnS('Valider Tranche 1', `pay('${p.member_id}',1)`, 'green') : ''}${!p.t2 ? btnS('Valider Tranche 2', `pay('${p.member_id}',2)`, 'green') : ''}</div>` : ''}<div class="g2" style="margin-top:10px">${btnS('Gérer la situation', `openEvent('${p.member_id}')`, 'blue')}${p.manq ? btnS('🔔 Rappeler', `rappeler('${p.member_id}')`, 'red') : ''}</div>` : ''}</div></details>`; }).join('');
-  const cfg = isGest() ? `<form class="c" onsubmit="saveAmt(event)"><label class="s">Montant d'une tranche (FCFA)<input class="f" name="amt" type="number" min="0" step="1" inputmode="numeric" value="${amt}" required></label>
-    <button class="b sm" style="width:100%;margin-top:12px">Enregistrer le montant</button></form>` : '';
+    ${isGest() ? `${!p.t1 || !p.t2 ? `<div class="g2">${!p.t1 ? btnS('Valider Tranche 1', `pay('${p.member_id}',1)`, 'green') : ''}${!p.t2 ? btnS('Valider Tranche 2', `pay('${p.member_id}',2)`, 'green') : ''}</div><div style="margin-top:8px">${btnS('🆕 Nouveau membre : dispenser', `nouveauMembre('${p.member_id}')`, 'blue')}</div>` : ''}<div class="g2" style="margin-top:10px">${btnS('Gérer la situation', `openEvent('${p.member_id}')`, 'blue')}${p.manq ? btnS('🔔 Rappeler', `rappeler('${p.member_id}')`, 'red') : ''}</div>` : ''}</div></details>`; }).join('');
+  const cfg = isGest() ? `<details class="cfgamt"><summary>⚙️ Modifier le montant d'une tranche (actuellement ${fcfa(amt)})</summary><form class="c" onsubmit="saveAmt(event)" style="margin-top:6px"><label class="s">Montant d'une tranche (FCFA)<input class="f" name="amt" type="number" min="0" step="1" inputmode="numeric" value="${amt}" required></label>
+    <button class="b sm" style="width:100%;margin-top:12px">Enregistrer le montant</button></form></details>` : '';
   const seg = (k, t) => `<button class="${SITF === k ? 'on' : ''}" onclick="SITF='${k}';fill()">${t}</button>`;
   return `<div class="seg2" style="grid-template-columns:repeat(3,1fr)">${seg('tous', 'Tous · ' + L.length)}${seg('ok', 'À jour · ' + aj)}${seg('rel', 'À relancer · ' + (L.length - aj))}</div>
-  <div class="s">Situation ${YEAR} · tranche : ${fcfa(amt)}${OPEN.length ? ' · ' + OPEN.length + ' cotisation' + (OPEN.length > 1 ? 's' : '') + ' en cours' : ''}. Touche un membre pour voir le détail.${isGest() ? ' Valider une tranche ne modifie pas la caisse.' : ''}</div>${page === 'cotis' ? cfg : ''}${searchBox().replace('Rechercher un membre"', 'Rechercher un nom ou un numéro"')}
-  <div class="c" style="padding-top:4px;padding-bottom:4px">${rows || '<div class="s" style="padding:12px 0">Aucun membre dans cette liste.</div>'}</div>`;
+  <div class="s">Situation ${YEAR} · tranche : ${fcfa(amt)}${OPEN.length ? ' · ' + OPEN.length + ' cotisation' + (OPEN.length > 1 ? 's' : '') + ' en cours' : ''}. Touche un membre pour voir le détail.${isGest() ? ' Valider une tranche ne modifie pas la caisse.' : ''}</div>${searchBox().replace('Rechercher un membre"', 'Rechercher un nom ou un numéro"')}
+  <div class="c" style="padding-top:4px;padding-bottom:4px">${rows || '<div class="s" style="padding:12px 0">Aucun membre dans cette liste.</div>'}</div>${page === 'cotis' ? cfg : ''}`;
 }
 
 async function pay(id, t) {
@@ -608,9 +689,10 @@ async function saveAmt(e) {
 
 
 async function globalV() {
-  const [amt, { data, error }] = await Promise.all([trancheAmt(), SB.rpc('members_overview', { y: YEAR })]);
+  const [amt, { data, error }, DISP] = await Promise.all([trancheAmt(), SB.rpc('members_overview', { y: YEAR }), dispMap()]);
   if (error) return `<div class="err">${esc(error.message)}</div>`;
   const L = data || [], n = L.length;
+  const d1 = Object.values(DISP).filter(x => x[1]).length, d2 = Object.values(DISP).filter(x => x[2]).length, dsub = d => d ? ` · dont ${d} nouveau${d > 1 ? 'x' : ''} membre${d > 1 ? 's' : ''} dispensé${d > 1 ? 's' : ''}` : '';
   const cnt = f => L.filter(f).length, tot = k => L.reduce((s, p) => s + Number(p[k] || 0), 0);
   const t1 = cnt(p => p.t1), t2 = cnt(p => p.t2), both = cnt(p => p.t1 && p.t2);
   const ma = cnt(p => p.groupe === 'mariage'), ci = cnt(p => p.groupe === 'circoncision'), co = cnt(p => p.groupe === 'communion');
@@ -624,8 +706,8 @@ async function globalV() {
     <div style="font-size:30px;font-weight:800;margin-top:6px">${n} membre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}</div>
     <div style="font-size:12px;color:#ede9fe;margin-top:4px">Tranche : ${fcfa(amt)} · ${both} membre${both > 1 ? 's' : ''} à jour des deux tranches</div></div>
   <div style="font-weight:700;font-size:16px;margin-top:4px">Cotisations ${YEAR}</div>
-  <div class="q">${tile('Tranche 1 payée', `${t1}/${n}`, `${pc(t1)} % · ${fcfa(t1 * amt)}`, '#15803d', '#14532d', pc(t1))}${tile('Tranche 2 payée', `${t2}/${n}`, `${pc(t2)} % · ${fcfa(t2 * amt)}`, '#0f766e', '#134e4a', pc(t2))}</div>
-  <div class="s" style="text-align:center">Total des tranches validées : ${t1 + t2} · ${fcfa((t1 + t2) * amt)}</div>
+  <div class="q">${tile('Tranche 1 réglée', `${t1}/${n}`, `${pc(t1)} % · ${fcfa((t1 - d1) * amt)}${dsub(d1)}`, '#15803d', '#14532d', pc(t1))}${tile('Tranche 2 réglée', `${t2}/${n}`, `${pc(t2)} % · ${fcfa((t2 - d2) * amt)}${dsub(d2)}`, '#0f766e', '#134e4a', pc(t2))}</div>
+  <div class="s" style="text-align:center">Total des tranches payées : ${t1 + t2 - d1 - d2} · ${fcfa((t1 + t2 - d1 - d2) * amt)}${d1 + d2 ? ` · ${d1 + d2} tranche${d1 + d2 > 1 ? 's' : ''} dispensée${d1 + d2 > 1 ? 's' : ''} (nouveaux membres)` : ''}</div>
   <div style="font-weight:700;font-size:16px;margin-top:4px">Événements</div>
   ${tile('Mariage, circoncision, communion', ma + ci + co, `Mariages : ${ma} · Circoncisions : ${ci} · Communions : ${co}`, '#2563eb', '#1e3a8a')}
   <div class="q">${tile('Fiançailles', fi, 'au total', '#c2410c', '#7c2d12')}${tile('Baptêmes', ba, 'au total', '#7c3aed', '#4c1d95')}</div>
@@ -679,17 +761,18 @@ function relToggle() { const k = document.querySelector('input[name=k]:checked')
 async function eventV() {
   if (!EVM) return '<div class="c s">Choisis un membre dans « Situation des membres ».</div>';
   const [{ data, error }, { data: pays }, { data: evs }, amt] = await Promise.all([SB.rpc('members_overview', { y: YEAR }),
-    SB.from('amicale_tranches').select('id,tranche,validated_at').eq('member_id', EVM).eq('year', YEAR),
+    SB.from('amicale_tranches').select('id,tranche,validated_at,dispense,motif').eq('member_id', EVM).eq('year', YEAR),
     SB.from('amicale_events').select('*').eq('member_id', EVM).order('event_date', { ascending: false }), trancheAmt()]);
   const p = (data || []).find(x => x.member_id === EVM);
   if (error || !p) return `<div class="err">${esc(error ? error.message : 'Membre introuvable.')}</div>`;
   SIT[EVM] = p.first_name + ' ' + p.last_name;
-  const tr = t => { const x = (pays || []).find(y => y.tranche === t); return `<div class="row"><div>Tranche ${t} · ${num(amt)}<div class="s">${x ? 'Validée le ' + dfr(x.validated_at) : 'Non validée'}</div></div>${x ? btnS('Annuler', `cancelPay(${x.id})`, 'red') : btnS('Valider Tranche ' + t, `pay('${EVM}',${t})`, 'green')}</div>`; };
+  const tr = t => { const x = (pays || []).find(y => y.tranche === t); return `<div class="row"><div>Tranche ${t} · ${x && x.dispense ? 'non due' : num(amt)}<div class="s">${x ? (x.dispense ? '🆕 Dispensée · ' + esc(x.motif || 'Nouveau membre') : 'Validée le ' + dfr(x.validated_at)) : 'Non validée'}</div></div>${x ? btnS(x.dispense ? 'Annuler la dispense' : 'Annuler', `cancelPay(${x.id})`, 'red') : btnS('Valider Tranche ' + t, `pay('${EVM}',${t})`, 'green')}</div>`; };
+  const nvBtn = (pays || []).length < 2 ? `<div style="margin-top:10px">${btnS('🆕 Nouveau membre : dispenser des tranches', `nouveauMembre('${EVM}')`, 'blue')}</div>` : '';
   const evl = (evs || []).map(e => `<div class="row"><div>${EVL[e.kind]}${e.relative ? ' · ' + REL[e.relative] : ''}<div class="s">${dfr(e.event_date)}</div></div>${btnS('Supprimer', `delEvent(${e.id})`, 'red')}</div>`).join('');
   const opt = (v, l, off, note) => `<label class="opt ${off ? 'off' : ''}"><input type="radio" name="k" value="${v}" ${off ? 'disabled' : ''} required onchange="relToggle()"><span>${l}</span><em>${note}</em></label>`;
   const gOff = !!p.groupe, gN = gOff ? '1/1 · limite atteinte' : '0/1';
   return `<div class="c" style="background:linear-gradient(135deg,#1e3a8a,#2563eb)"><div style="font-weight:800;font-size:18px">${esc(p.first_name)} ${esc(p.last_name)}</div><div style="font-size:13px;color:#dbe6ff;margin-top:4px">Valider, annuler ou corriger une information</div></div>
-  <div class="c" style="padding-top:8px;padding-bottom:8px"><div style="font-weight:700;padding:6px 0">Cotisations ${YEAR}</div>${tr(1)}${tr(2)}</div>
+  <div class="c" style="padding-top:8px;padding-bottom:8px"><div style="font-weight:700;padding:6px 0">Cotisations ${YEAR}</div>${tr(1)}${tr(2)}${nvBtn}</div>
   ${evl ? `<div class="c" style="padding-top:8px;padding-bottom:8px"><div style="font-weight:700;padding:6px 0">Événements enregistrés</div>${evl}</div>` : ''}
   <form class="c" onsubmit="addEvent(event)" style="padding-top:8px"><div style="font-weight:700;padding:8px 0">Ajouter un événement</div>
   ${opt('fiancailles', 'Fiançailles', p.fiancailles >= 1, p.fiancailles >= 1 ? '1/1 · limite atteinte' : '0/1')}
@@ -701,7 +784,7 @@ async function eventV() {
   <div class="s" style="text-align:center">Mariage, circoncision et communion : un seul des trois par membre.</div>`;
 }
 async function cancelPay(id) {
-  if (!confirm('Annuler la validation de cette tranche ?')) return;
+  if (!confirm('Annuler cette tranche (validation ou dispense) ? Elle redeviendra à payer.')) return;
   const { data, error } = await SB.from('amicale_tranches').delete().eq('id', id).select();
   if (error || !data.length) alert(error ? error.message : "Annulation impossible : exécute d'abord le fichier 6-tranches-hors-caisse.sql dans Supabase.");
   fill();
